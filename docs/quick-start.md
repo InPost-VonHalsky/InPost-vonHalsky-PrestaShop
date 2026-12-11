@@ -2,105 +2,278 @@
 
 > 🇬🇧 English version: [quick-start.en.md](./quick-start.en.md)
 
-`inpostvonhalsky` · PrestaShop 8.x · PHP 8.1 · v 1.0.0
+`inpostvonhalsky` · PrestaShop 8.x · PHP 8.1 · v 1.0.1
 
-> **Ten przewodnik przeprowadzi Cię przez minimum wymagane** do opublikowania pierwszej oferty i rozpoczęcia odbierania zamówień z InPost von Halsky, a potem przez codzienną pracę z modułem. W panelu PrestaShop moduł występuje pod nazwą **InPost von Halsky**; cały panel modułu jest po polsku (w nawiasach podajemy angielskie nazwy dla paneli w języku angielskim).
+> **Jak korzystać z tej instrukcji.** Instrukcja ma trzy części:
+>
+> 1. **[Szybki start](#szybki-start--10-kroków)** — 10 kroków od instalacji do pierwszej opublikowanej oferty i pierwszego zamówienia. Każdy krok kończy się punktem kontrolnym **„✅ Sukces, gdy…”**. Zacznij tutaj.
+> 2. **[Dokumentacja szczegółowa](#dokumentacja-szczegółowa)** — opis każdego ekranu i ustawienia. Linki **„Więcej”** w Szybkim starcie prowadzą do właściwego miejsca.
+> 3. **[Funkcje zaawansowane](#funkcje-zaawansowane)** — Productization, ceny dla grupy klientów, masowa zmiana cen i atrybutów, załączniki. Nie są potrzebne do startu.
+>
+> Przy każdym kroku podajemy, **kto** go wykonuje: **Ty** (osoba obsługująca sklep) albo **IT** (administrator serwera lub firma hostingowa). Pojęcia techniczne wyjaśnia [Słowniczek](#słowniczek).
 
 ## Spis treści
 
-- [EAN — kiedy wymagany, kiedy opcjonalny](#ean--kiedy-wymagany-kiedy-opcjonalny)
-- [Cron robi całą pracę za Ciebie](#cron-robi-całą-pracę-za-ciebie)
+**Część I — Start**
+
+- [Kto co robi](#kto-co-robi)
 - [Wymagania wstępne](#wymagania-wstępne)
+- [Szybki start — 10 kroków](#szybki-start--10-kroków)
+
+**Część II — [Dokumentacja szczegółowa](#dokumentacja-szczegółowa)**
+
+- [Merchant Portal — aplikacja dla sklepu](#merchant-portal--aplikacja-dla-sklepu) (Redirect URI, scope'y, Client ID / Client Secret)
 - [Instalacja i aktualizacja modułu](#instalacja-i-aktualizacja-modułu)
-1. [Weryfikacja instalacji](#1-weryfikacja-instalacji)
-2. [Połączenie z API InPost i ustawienia ofert](#2-połączenie-z-api-inpost-i-ustawienia-ofert)
+- [Weryfikacja instalacji](#weryfikacja-instalacji)
+- [Cron — automatyczna synchronizacja](#cron--automatyczna-synchronizacja) (z [wiadomością do IT](#wiadomość-do-administratora--hostingu))
+- [Połączenie z API InPost](#połączenie-z-api-inpost)
+   - [Środowisko produkcyjne — zmiana URL-i API](#środowisko-produkcyjne--zmiana-url-i-api)
+- [Ustawienia ofert](#ustawienia-ofert)
    - [Domyślne mapowanie pól produktu](#domyślne-mapowanie-pól-produktu)
    - [Domyślne ustawienia ofert i GPSR](#domyślne-ustawienia-ofert-i-gpsr)
    - [Ceny w InPost](#ceny-w-inpost)
-   - [Productization — automatyczne uzupełnianie danych oferty](#productization--automatyczne-uzupełnianie-danych-oferty-z-katalogu-inpost)
-   - [Środowisko produkcyjne — zmiana URL-i API](#środowisko-produkcyjne--zmiana-url-i-api)
-3. [Kategorie i atrybuty](#3-kategorie-i-atrybuty)
+- [Kategorie i atrybuty](#kategorie-i-atrybuty)
+   - [Pierwsze pobranie kategorii](#pierwsze-pobranie-kategorii)
    - [Mapowanie kategorii](#mapowanie-kategorii)
    - [Asystent: sklep → InPost](#asystent-sklep--inpost)
    - [Źródła wartości atrybutów](#źródła-wartości-atrybutów)
    - [Cecha czy atrybut?](#cecha-czy-atrybut)
    - [Asystent atrybutów](#asystent-atrybutów)
-4. [Publikacja oferty](#4-publikacja-oferty)
+- [Publikacja oferty](#publikacja-oferty)
+   - [EAN — kiedy wymagany, kiedy opcjonalny](#ean--kiedy-wymagany-kiedy-opcjonalny)
    - [Produkty z kombinacjami (warianty)](#produkty-z-kombinacjami-warianty)
    - [Zmiana kategorii oferty](#zmiana-kategorii-oferty)
    - [Lista ofert i usuwanie](#lista-ofert-i-usuwanie)
-   - [Masowa edycja atrybutów](#masowa-edycja-atrybutów)
-   - [Cena oferty i masowa zmiana ceny](#cena-oferty-i-masowa-zmiana-ceny)
-   - [Załączniki ofert](#załączniki-ofert)
-5. [Odbiór zamówień](#5-odbiór-zamówień)
+- [Statusy ofert — co dalej](#statusy-ofert--co-dalej)
+- [Odbiór zamówień](#odbiór-zamówień)
    - [Dane do faktury i adresy](#dane-do-faktury-i-adresy)
    - [Płatność InPost](#płatność-inpost)
-6. [Statusy ofert — co dalej](#6-statusy-ofert--co-dalej)
-7. [Status integracji i zadania w tle](#7-status-integracji-i-zadania-w-tle)
-8. [Najczęstsze problemy](#8-najczęstsze-problemy)
-9. [Zadania cron — harmonogram](#9-zadania-cron--harmonogram)
-10. [Ustawienia dodatkowe](#10-ustawienia-dodatkowe)
 - [Karty przewozowe — Kompatybilność z modułem ShipX](#karty-przewozowe--kompatybilność-z-modułem-shipx)
+- [Status integracji i zadania w tle](#status-integracji-i-zadania-w-tle)
+- [Najczęstsze problemy](#najczęstsze-problemy) (w tym [Pułapki Redirect URI](#pułapki-redirect-uri) i [Kontakt ze wsparciem](#kontakt-ze-wsparciem))
+- [Zadania cron — harmonogram](#zadania-cron--harmonogram)
+- [Ustawienia dodatkowe](#ustawienia-dodatkowe)
+
+**Część III — [Funkcje zaawansowane](#funkcje-zaawansowane)**
+
+- [Productization — automatyczne uzupełnianie danych oferty](#productization--automatyczne-uzupełnianie-danych-oferty-z-katalogu-inpost)
+- [Grupa klientów jako cennik InPost — krok po kroku](#grupa-klientów-jako-cennik-inpost--krok-po-kroku)
+- [Cena oferty i masowa zmiana ceny](#cena-oferty-i-masowa-zmiana-ceny)
+- [Masowa edycja atrybutów](#masowa-edycja-atrybutów)
+- [Załączniki ofert](#załączniki-ofert)
+
+**[Słowniczek](#słowniczek)**
 
 ---
 
-## EAN — kiedy wymagany, kiedy opcjonalny
+## Kto co robi
 
-Podanie EAN nie zawsze jest obowiązkowe. Ofertę można wystawić na dwa sposoby:
-
-- podając **EAN**, **albo**
-- podając **markę + kod producenta (MPN)** jednocześnie.
-
-Jeśli EAN jest podany, moduł go waliduje: dozwolone są tylko cyfry, długość **8 (EAN-8), 12 (UPC-A) lub 13 (EAN-13)**, a suma kontrolna (modulo 10) musi się zgadzać. EAN jest też wykorzystywany przez [Productization](#productization--automatyczne-uzupełnianie-danych-oferty-z-katalogu-inpost) do uzupełniania danych oferty z katalogu InPost.
-
-> **Kombinacje.** Oferta wariantu (np. koszulki w rozmiarze M) używa **wyłącznie własnego EAN kombinacji** — EAN produktu nie jest kopiowany, bo InPost nie pozwala zmienić EAN raz nadanego ofercie, a każdy wariant musi mieć inny. Wariant bez EAN potrzebuje marki i MPN.
-
-> **Skąd moduł bierze MPN, EAN i markę** — ustawisz w panelu [Domyślne mapowanie pól produktu](#domyślne-mapowanie-pól-produktu) (domyślnie: pola *Kod producenta (MPN)*, *EAN-13* i *Marka (producent)* produktu).
-
----
-
-## Cron robi całą pracę za Ciebie
-
-Po poprawnej konfiguracji wszystkie synchronizacje z InPost odbywają się automatycznie — kategorie, statusy ofert, zamówienia, zmiany cen, stanów i wartości atrybutów. **Ręcznie robisz tylko: konfigurację połączenia oraz mapowanie kategorii i atrybutów** — po tym wystawianie ofert i ich aktualizacje są w pełni automatyczne.
-
-Zmiany cen, stanów magazynowych, kombinacji, cech i zdjęć na karcie produktu PrestaShop są dodatkowo wykrywane **od razu** (przez hooki produktowe), które oznaczają powiązane oferty do ponownej synchronizacji; wysyłkę zmiany do InPost realizuje następnie cron. Tuż przed wysłaniem oferty moduł jeszcze raz odczytuje z PrestaShop jej cenę i stan, więc do InPost nigdy nie trafiają nieaktualne dane (np. po zakupie w Twoim sklepie).
-
-### Jak działa cron w tym module
-
-Cała synchronizacja jest obsługiwana przez **jedno polecenie-dyspozytor**:
-
-```
-php bin/console inpost:cron:run
-```
-
-To polecenie wywołuje się **co minutę** z systemowego crona (lub przez moduł CronJobs PrestaShop). Częstotliwość każdego zadania jest pilnowana **wewnątrz modułu** — dyspozytor uruchamiany co minutę wykonuje dane zadanie tylko wtedy, gdy minął jego interwał. Zadania nie uruchamiają się równolegle (blokada na zadanie), a przebieg każdego z nich widać na żywo w panelu [Zadania w tle](#7-status-integracji-i-zadania-w-tle).
-
-### Domyślne częstotliwości synchronizacji
-
-| Kategorie | Zdarzenia ofert (statusy) | Import zamówień | Zdarzenia zamówień | Zmienione oferty | Polecenia (async) |
-|-----------|---------------------------|-----------------|--------------------|------------------|-------------------|
-| codziennie 02:00 | co 20 min | co 10 min | co 15 min | co 10 min | co 3 min |
-
-> **Nowe zamówienia przychodzą przez zdarzenia.** Zadanie zdarzeń zamówień od razu tworzy zamówienie w sklepie dla nowego, zaakceptowanego zamówienia InPost (można to wyłączyć) — nie trzeba czekać na import zamówień. Szczegóły: [Odbiór zamówień](#5-odbiór-zamówień).
-
----
-
-## Przepływ
-
-**1 Weryfikacja → 2 Konfiguracja API → 3 Kategorie i atrybuty → 4 Publikacja oferty → 5 Zamówienia**
-
-Na bieżąco: **7 Status integracji** pokazuje, czy wszystko działa i co wymaga uwagi.
+| Zadanie | Kto | Gdzie |
+|---------|-----|-------|
+| Instalacja modułu z pliku `.zip` | Ty (lub IT) | Panel PrestaShop → Moduły |
+| Instalacja ręczna (FTP, Composer) | **IT** | Serwer sklepu |
+| Uruchomienie crona (zadania cyklicznego) | **IT** / hosting | Serwer sklepu |
+| Utworzenie aplikacji i danych dostępowych (Client ID, Client Secret) | Ty | Merchant Portal InPost |
+| Połączenie modułu z InPost, mapowanie kategorii i atrybutów, wystawianie ofert | Ty | Panel PrestaShop → InPost von Halsky |
+| Obsługa zamówień i przesyłek | Ty | Panel PrestaShop (InPost von Halsky, ShipX) |
 
 ---
 
 ## Wymagania wstępne
 
-- PrestaShop 8.x
-- PHP 8.1
-- Moduł zainstalowany i włączony
-- Systemowy cron uruchamiający `php bin/console inpost:cron:run` (co minutę) **lub** moduł CronJobs PrestaShop
-- Client ID + Client Secret od InPost
-- Waluta **PLN** i reguły podatkowe VAT na produktach (InPost sprzedaje w PLN; produkt bez reguły podatkowej trafia do InPost z VAT 0% — panel statusu ostrzega o takich ofertach)
+Sprawdź przed rozpoczęciem — braki z tej listy są najczęstszą przyczyną problemów przy pierwszej ofercie.
+
+**Konto i dane dostępowe (Ty)**
+
+- Konto w **Merchant Portalu InPost** z dostępem do tworzenia aplikacji API. Jeśli go nie masz, zwróć się do swojego opiekuna w InPost.
+- **Client ID i Client Secret generujesz samodzielnie** w Merchant Portalu, tworząc aplikację dla sklepu ([krok 3](#krok-3--aplikacja-w-merchant-portalu)). InPost nie przesyła tych danych.
+
+**Serwer sklepu (IT)**
+
+- PrestaShop 8.x, PHP 8.1.
+- Sklep dostępny publicznie pod adresem **HTTPS** (InPost pobiera zdjęcia ofert tylko po HTTPS).
+- Możliwość uruchomienia **systemowego crona** co minutę ([Cron](#cron--automatyczna-synchronizacja)).
+
+**Produkty (Ty)** — przed wystawieniem ofert:
+
+- waluta **PLN** (InPost sprzedaje w PLN),
+- **reguła podatkowa VAT** przypisana do produktu (produkt bez reguły trafia do InPost z VAT 0% — panel statusu ostrzega o takich ofertach),
+- co najmniej jedno **zdjęcie** dostępne pod adresem **HTTPS** (zdjęcia po HTTP InPost odrzuca),
+- **EAN** albo **marka + kod producenta (MPN)** — [EAN — kiedy wymagany, kiedy opcjonalny](#ean--kiedy-wymagany-kiedy-opcjonalny),
+- stan magazynowy większy od 0,
+- **domyślna kategoria** produktu, którą zmapujesz na kategorię InPost.
+
+**Przesyłki (Ty, opcjonalnie)**
+
+- Do tworzenia przesyłek i etykiet InPost dla zamówień: zainstalowany i skonfigurowany moduł **InPost ShipX** (`inpostshipping`, zweryfikowany w wersji 2.16.2) — [Karty przewozowe — ShipX](#karty-przewozowe--kompatybilność-z-modułem-shipx).
+
+---
+
+## Szybki start — 10 kroków
+
+Wykonuj kroki po kolei. Każdy kończy się punktem kontrolnym **✅ Sukces, gdy…** — nie przechodź dalej, dopóki go nie zobaczysz. Szczegóły są pod linkiem **Więcej**.
+
+### Krok 1 — Instalacja modułu
+
+**Kto:** Ty (plik `.zip`) albo IT (instalacja ręczna).
+
+Pobierz plik `inpostvonhalsky-x.y.z.zip` z [GitHub Releases](https://github.com/InPost-VonHalsky/InPost-vonHalsky-PrestaShop/releases) (sekcja *Assets*) → **Moduły → Menedżer modułów → Załaduj moduł** → wskaż ten plik → przy **InPost von Halsky** kliknij **Konfiguruj**.
+
+✅ **Sukces, gdy** w menu po lewej (grupa **Sprzedaż**) widzisz pozycję **InPost von Halsky** z podmenu Status, Oferty, Zamówienia, Mapowanie kategorii i Konfiguracja.
+
+Więcej: [Instalacja i aktualizacja modułu](#instalacja-i-aktualizacja-modułu), [Weryfikacja instalacji](#weryfikacja-instalacji).
+
+### Krok 2 — Uruchomienie crona
+
+**Kto:** IT / hosting.
+
+Cron to zadanie, które serwer uruchamia automatycznie co minutę. Dzięki niemu moduł sam pobiera kategorie, wysyła oferty i odbiera zamówienia — **bez crona nic nie dzieje się automatycznie**. W panelu PrestaShop nie da się go włączyć: prześlij administratorowi lub firmie hostingowej [gotową wiadomość](#wiadomość-do-administratora--hostingu).
+
+✅ **Sukces, gdy** w **InPost von Halsky → Status** kafelek **Synchronizacja** pokazuje ostatnie uruchomienie crona sprzed najwyżej kilku minut.
+
+Więcej: [Cron — automatyczna synchronizacja](#cron--automatyczna-synchronizacja).
+
+### Krok 3 — Aplikacja w Merchant Portalu
+
+**Kto:** Ty.
+
+1. W PrestaShop otwórz **InPost von Halsky → Konfiguracja**, grupa **Połączenie**, i skopiuj przyciskiem **Kopiuj** **Adres przekierowania OAuth2 (Redirect URI)**.
+2. Zaloguj się do [Merchant Portalu](https://account.inpost-group.com/auth?client_id=merchant-portal&nrc=1) i utwórz aplikację zgodnie z [dokumentacją API InPost](https://inpsa-api-portal.inpost-group.com/#) (menu **Docs → Configuration**).
+3. Jako **Redirect URI** wklej adres skopiowany w punkcie 1.
+4. W sekcji **Scope** zaznacz **wszystkie pięć** zakresów z [listy wymaganych scope'ów](#wymagane-scopey) i kliknij **Zapisz zmiany**.
+5. Skopiuj **Client ID** i **Client Secret**.
+
+✅ **Sukces, gdy** masz Client ID i Client Secret, a aplikacja w portalu ma zapisany Redirect URI i 5 zaznaczonych scope'ów.
+
+Więcej: [Merchant Portal — aplikacja dla sklepu](#merchant-portal--aplikacja-dla-sklepu).
+
+### Krok 4 — Adresy produkcyjne API
+
+**Kto:** Ty. **Zrób to przed połączeniem (krok 5).**
+
+Dane z Merchant Portalu są **produkcyjne**, a moduł po instalacji wskazuje środowisko **testowe (staging)**. W **Konfiguracja → Połączenie → Ustawienia API** wpisz:
+
+- **Adres URL API:** `https://api.inpost-group.com/inpsa`
+- **Adres URL usługi autoryzacji:** `https://account.inpost-group.com`
+
+i kliknij **Zapisz**.
+
+✅ **Sukces, gdy** po zapisie oba pola pokazują adresy bez `stage-`.
+
+Więcej: [Środowisko produkcyjne — zmiana URL-i API](#środowisko-produkcyjne--zmiana-url-i-api).
+
+### Krok 5 — Połączenie z InPost
+
+**Kto:** Ty.
+
+1. W tym samym panelu wpisz **Client ID** i **Client Secret** → **Zapisz**.
+2. Kliknij **Połącz przez OAuth2** — otworzy się strona logowania InPost. Zaloguj się kontem Merchant Portalu i zatwierdź dostęp aplikacji do konta (ekran zgody). Nastąpi powrót do konfiguracji modułu.
+3. Kliknij **Odśwież listę organizacji**, wybierz **Organizację** → **Zapisz**.
+4. Kliknij **Testuj połączenie**.
+
+✅ **Sukces, gdy** panel pokazuje zielony komunikat **„OAuth2 połączony”**, a **Testuj połączenie** kończy się zielonym komunikatem.
+
+Więcej: [Połączenie z API InPost](#połączenie-z-api-inpost). Błąd przy logowaniu? [Pułapki Redirect URI](#pułapki-redirect-uri).
+
+### Krok 6 — Pierwsze pobranie kategorii
+
+**Kto:** IT (komenda) albo Ty (zmiana harmonogramu).
+
+Moduł pobiera kategorie InPost raz na dobę. Jeśli cron działał już przed połączeniem z InPost (krok 5), pierwsza próba się nie powiodła, a kolejna nastąpi dopiero po 24 godzinach. Żeby nie czekać, uruchom pobranie od razu — komendą albo tymczasową zmianą harmonogramu, jak opisano w [Pierwsze pobranie kategorii](#pierwsze-pobranie-kategorii).
+
+✅ **Sukces, gdy** w **InPost von Halsky → Mapowanie kategorii** widzisz drzewo kategorii InPost.
+
+### Krok 7 — Domyślne dane ofert
+
+**Kto:** Ty.
+
+W **Konfiguracja → Oferty i produkty** uzupełnij raz dane, które trafiają do każdej oferty:
+
+- **Domyślne ustawienia ofert** — polityka zwrotów, polityka reklamacji, domyślny czas wysyłki,
+- **GPSR i dane producenta** — dane producenta i informacje o bezpieczeństwie produktu (albo zaznacz, że produkty nie wymagają informacji GPSR),
+- **Ceny w InPost** — zostaw domyślne (ceny jak w sklepie) albo ustaw zmianę procentową i zaokrąglenie.
+
+✅ **Sukces, gdy** każdy panel zapisał się bez błędów.
+
+Więcej: [Ustawienia ofert](#ustawienia-ofert).
+
+### Krok 8 — Mapowanie kategorii i atrybutów
+
+**Kto:** Ty.
+
+1. **Mapowanie kategorii → Asystent: sklep → InPost** — zaakceptuj podpowiedzi albo wskaż kategorię InPost dla każdej kategorii sklepu z produktami do wystawienia.
+2. **Mapowanie kategorii → Asystent atrybutów** — wskaż, skąd brać wartości atrybutów InPost (cechy, kombinacje, pola produktu), zwłaszcza **wymaganych**.
+
+✅ **Sukces, gdy** kategorie produktów pilotażowych są zmapowane, a w ich kategoriach InPost nie ma ostrzeżenia o **wymaganych atrybutach bez źródła** (albo świadomie uzupełnisz je ręcznie w ofercie).
+
+Więcej: [Kategorie i atrybuty](#kategorie-i-atrybuty).
+
+### Krok 9 — Pilotaż: 1–3 produkty
+
+**Kto:** Ty.
+
+Zanim wystawisz cały katalog, sprawdź proces na kilku produktach:
+
+1. **Katalog → Produkty** — zaznacz 1–3 produkty → **Działania masowe → „Wystaw w InPost”**.
+2. Sprawdź wynik w kreatorze (gotowy / ostrzeżenie / zablokowany) → **Utwórz szkice dla zaznaczonych produktów** → **Opublikuj utworzone oferty w InPost**.
+3. Obserwuj status w **InPost von Halsky → Oferty**: **PENDING** (InPost weryfikuje ofertę) → **PUBLISHED**.
+
+✅ **Sukces, gdy** oferty mają status **PUBLISHED**. Weryfikacja przez InPost może chwilę potrwać — status odświeża się sam (cron, domyślnie co 20 min). Status **REJECTED** lub **ERROR_NOT_CREATED**: [Statusy ofert — co dalej](#statusy-ofert--co-dalej).
+
+Potem wystaw resztę produktów tak samo. Więcej: [Publikacja oferty](#publikacja-oferty).
+
+### Krok 10 — Zamówienia i przesyłki
+
+**Kto:** Ty.
+
+1. Zamówienia z InPost pojawiają się w **InPost von Halsky → Zamówienia** oraz jako zwykłe zamówienia w **Zamówienia** PrestaShop — domyślnie w ciągu ok. 15 minut od złożenia.
+2. Jeśli korzystasz z ShipX: w **Konfiguracja → Wysyłka i płatność** włącz **Integrację z InPost ShipX** i wskaż przewoźników.
+3. Zalecane: w grupie **E-maile** włącz **Wstrzymuj e-maile do klientów dla zamówień InPost** — InPost sam powiadamia kupującego.
+
+✅ **Sukces, gdy** pierwsze zamówienie z InPost jest widoczne w sklepie ze statusem **Płatność zaakceptowana**.
+
+Więcej: [Odbiór zamówień](#odbiór-zamówień), [Karty przewozowe — ShipX](#karty-przewozowe--kompatybilność-z-modułem-shipx).
+
+> **Na bieżąco:** **InPost von Halsky → Status** pokazuje, czy wszystko działa i co wymaga uwagi — [Status integracji i zadania w tle](#status-integracji-i-zadania-w-tle).
+
+---
+
+## Dokumentacja szczegółowa
+
+Poniżej opis każdego ekranu i ustawienia modułu, w kolejności Szybkiego startu.
+
+---
+
+## Merchant Portal — aplikacja dla sklepu
+
+Moduł łączy się z InPost przez **aplikację** utworzoną w Merchant Portalu InPost. Aplikację tworzysz samodzielnie — InPost nie przesyła danych dostępowych.
+
+- **Merchant Portal:** [account.inpost-group.com](https://account.inpost-group.com/auth?client_id=merchant-portal&nrc=1)
+- **Jak utworzyć aplikację i gdzie znaleźć Client ID / Client Secret** — [dokumentacja API InPost](https://inpsa-api-portal.inpost-group.com/#), menu **Docs → Configuration**. Tam opisany jest sam portal; poniżej — ustawienia, których wymaga ten moduł.
+
+### Redirect URI
+
+Moduł wyświetla gotowy **Adres przekierowania OAuth2 (Redirect URI)** w **Konfiguracja → Połączenie → Ustawienia API**, w postaci `https://twoj-sklep.pl/module/inpostvonhalsky/callback`. Skopiuj go przyciskiem **Kopiuj** i wklej w aplikacji w portalu. Adres musi być **identyczny** — zobacz [Pułapki Redirect URI](#pułapki-redirect-uri).
+
+### Wymagane scope'y
+
+Scope (zakres) to uprawnienie, które aplikacja dostaje do API InPost. Moduł przy połączeniu prosi o **wszystkie pięć** — zaznacz je w sekcji **Scope** aplikacji i kliknij **Zapisz zmiany**:
+
+| Scope | Po co wtyczce |
+|-------|---------------|
+| `api:categories:read` | Pobieranie drzewa kategorii i atrybutów InPost |
+| `api:offers:read` | Odczyt ofert: statusy, wyniki weryfikacji, zdarzenia ofert |
+| `api:offers:write` | Tworzenie i aktualizacja ofert: ceny, stany, zdjęcia, atrybuty, załączniki, zamykanie i wznawianie |
+| `api:orders:read` | Import zamówień i zdarzeń zamówień |
+| `api:orders:write` | Operacje na zamówieniach — moduł prosi o ten zakres przy połączeniu |
+
+> **Brakujący scope** objawia się zwykle tak, że połączenie OAuth2 się udaje, a potem część operacji kończy się błędem uprawnień (np. brak kategorii albo błąd przy wysyłaniu oferty). Zaznacz brakujące scope'y w portalu i kliknij **Zapisz zmiany**, a w module kliknij **Rozłącz OAuth2** i ponownie **Połącz przez OAuth2**.
+
+### Client ID i Client Secret
+
+- Wpisz je w **Konfiguracja → Połączenie → Ustawienia API** i kliknij **Zapisz** ([Połączenie z API InPost](#połączenie-z-api-inpost)).
+- **Client Secret traktuj jak hasło**: nie przesyłaj go e-mailem ani czatem, przechowuj w menedżerze haseł. Moduł nie wyświetla go ponownie po zapisie.
+- Jeśli w portalu wygenerujesz Client Secret ponownie, poprzedni przestaje działać: wpisz nowy w module, kliknij **Zapisz** i połącz się ponownie przez OAuth2.
 
 ---
 
@@ -117,6 +290,8 @@ Moduł instalujesz jak każdy inny moduł PrestaShop — wybierz jedną z metod:
 
 ### Metoda B — ręcznie (wgranie plików / FTP)
 
+**Tylko dla administratora / IT** — wymaga dostępu do serwera i narzędzia Composer.
+
 1. Rozpakuj katalog modułu do `modules/inpostvonhalsky/` w instalacji PrestaShop (przez FTP/SFTP lub bezpośrednio na serwerze).
 2. Zainstaluj zależności Composer w katalogu modułu:
    ```bash
@@ -128,19 +303,19 @@ Moduł instalujesz jak każdy inny moduł PrestaShop — wybierz jedną z metod:
 
 ### Aktualizacja do nowej wersji
 
-Wgraj nowy `.zip` tak samo jak przy instalacji (Metoda A) albo podmień pliki (Metoda B), a następnie w **Moduły → Menedżer modułów** kliknij **Aktualizuj** przy module. Aktualizacja uruchamia skrypty zmian w bazie danych, jeśli nowa wersja je zawiera; są one wyłącznie addytywne — istniejące oferty, mapowania i zamówienia działają dalej bez zmian. Dopóki aktualizacja nie zostanie uruchomiona, [panel statusu](#7-status-integracji-i-zadania-w-tle) pokazuje pozycję **Wersja modułu** z różnicą wersji.
+Wgraj nowy `.zip` tak samo jak przy instalacji (Metoda A) albo podmień pliki (Metoda B), a następnie w **Moduły → Menedżer modułów** kliknij **Aktualizuj** przy module. Aktualizacja uruchamia skrypty zmian w bazie danych, jeśli nowa wersja je zawiera; są one wyłącznie addytywne — istniejące oferty, mapowania i zamówienia działają dalej bez zmian. Dopóki aktualizacja nie zostanie uruchomiona, [panel statusu](#status-integracji-i-zadania-w-tle) pokazuje pozycję **Wersja modułu** z różnicą wersji.
 
 > Szczegóły techniczne (repozytorium, SDK InPost, uprawnienia plików) znajdziesz w pliku [README.md](../README.md). Pełną listę zmian — w [CHANGELOG.md](../CHANGELOG.md).
 
-Po zainstalowaniu przejdź do kroku [1 Weryfikacja instalacji](#1-weryfikacja-instalacji).
+Po zainstalowaniu przejdź do [Weryfikacji instalacji](#weryfikacja-instalacji).
 
 ---
 
-## 1 Weryfikacja instalacji
+## Weryfikacja instalacji
 
 Po poprawnej instalacji w menu administratora PrestaShop (grupa **Sprzedaż**) pojawia się nowa pozycja **InPost von Halsky** z podmenu:
 
-- **Status** — [stan integracji](#7-status-integracji-i-zadania-w-tle): co działa i co wymaga uwagi
+- **Status** — [stan integracji](#status-integracji-i-zadania-w-tle): co działa i co wymaga uwagi
 - **Oferty** — lista ofert, tworzenie i edycja
 - **Zamówienia** — zamówienia z InPost
 - **Mapowanie kategorii** — kategorie i atrybuty InPost, asystenci mapowania
@@ -150,11 +325,74 @@ Po poprawnej instalacji w menu administratora PrestaShop (grupa **Sprzedaż**) p
 
 > **Masowe wystawianie ofert** uruchamia się z listy produktów w katalogu (akcja masowa **„Wystaw w InPost”**), a **Asystent atrybutów** — z nagłówka strony **Mapowanie kategorii**.
 
-> **Cron jest wymagany.** Bez działającego crona (`inpost:cron:run`) żadne automatyczne synchronizacje nie będą się wykonywać. Panel **Status** pokazuje, kiedy cron uruchomił się ostatnio.
+> **Cron jest wymagany.** Bez działającego crona (`inpost:cron:run`) żadne automatyczne synchronizacje nie będą się wykonywać — [Cron](#cron--automatyczna-synchronizacja). Panel **Status** pokazuje, kiedy cron uruchomił się ostatnio.
 
 ---
 
-## 2 Połączenie z API InPost i ustawienia ofert
+## Cron — automatyczna synchronizacja
+
+**Cron** to harmonogram zadań serwera — uruchamia wskazane polecenie automatycznie, np. co minutę. Moduł wykorzystuje go do całej synchronizacji z InPost: kategorie, statusy ofert, zamówienia, zmiany cen, stanów i wartości atrybutów. **Ręcznie robisz tylko konfigurację połączenia oraz mapowanie kategorii i atrybutów** — po tym wystawianie ofert i ich aktualizacje są w pełni automatyczne.
+
+Crona ustawia **administrator serwera lub firma hostingowa** — w panelu PrestaShop nie da się go włączyć. Najprościej przekazać im [gotową wiadomość](#wiadomość-do-administratora--hostingu).
+
+Zmiany cen, stanów magazynowych, kombinacji, cech i zdjęć na karcie produktu PrestaShop są dodatkowo wykrywane **od razu** (przez hooki produktowe), które oznaczają powiązane oferty do ponownej synchronizacji; wysyłkę zmiany do InPost realizuje następnie cron. Tuż przed wysłaniem oferty moduł jeszcze raz odczytuje z PrestaShop jej cenę i stan, więc do InPost nigdy nie trafiają nieaktualne dane (np. po zakupie w Twoim sklepie).
+
+### Jak działa cron w tym module
+
+Cała synchronizacja jest obsługiwana przez **jedno polecenie-dyspozytor**:
+
+```
+php bin/console inpost:cron:run
+```
+
+To polecenie wywołuje się **co minutę** z systemowego crona. Częstotliwość każdego zadania jest pilnowana **wewnątrz modułu** — dyspozytor uruchamiany co minutę wykonuje dane zadanie tylko wtedy, gdy minął jego interwał. Zadania nie uruchamiają się równolegle (blokada na zadanie), a przebieg każdego z nich widać na żywo w panelu [Zadania w tle](#status-integracji-i-zadania-w-tle).
+
+### Domyślne częstotliwości synchronizacji
+
+| Kategorie | Zdarzenia ofert (statusy) | Import zamówień | Zdarzenia zamówień | Zmienione oferty | Polecenia (async) |
+|-----------|---------------------------|-----------------|--------------------|------------------|-------------------|
+| raz na dobę | co 20 min | co 10 min | co 15 min | co 10 min | co 3 min |
+
+> **Nowe zamówienia przychodzą przez zdarzenia.** Zadanie zdarzeń zamówień od razu tworzy zamówienie w sklepie dla nowego, zaakceptowanego zamówienia InPost (można to wyłączyć) — nie trzeba czekać na import zamówień. Szczegóły: [Odbiór zamówień](#odbiór-zamówień).
+
+### Wiadomość do administratora / hostingu
+
+Skopiuj, uzupełnij adres sklepu i wyślij administratorowi lub do pomocy technicznej hostingu:
+
+> Dzień dobry,
+>
+> proszę o dodanie zadania cron dla sklepu PrestaShop pod adresem [adres sklepu]. Zadanie ma być uruchamiane **co minutę**, przez PHP 8.1 (CLI), z konta użytkownika, na którym działa sklep:
+>
+> `* * * * * cd /ścieżka/do/prestashop && php bin/console inpost:cron:run >> var/logs/inpost-cron.log 2>&1`
+>
+> gdzie `/ścieżka/do/prestashop` to katalog główny sklepu (ten, w którym jest katalog `bin/`).
+>
+> Dziękuję.
+
+> **Moduł CronJobs PrestaShop nie zastępuje crona.** Moduł obsługuje hook `actionCronJob`, więc może być uruchamiany przez CronJobs, ale sam CronJobs też musi być wywoływany z zewnątrz — przez systemowego crona albo zewnętrzną usługę (web cron) odpytującą jego adres URL. Synchronizacja działa wtedy tak często, jak często wywoływany jest CronJobs. Zadanie modułu InPost von Halsky pojawia się w CronJobs jako **nieaktywne** — trzeba je włączyć na liście zadań CronJobs. Zalecany jest systemowy cron uruchamiający `inpost:cron:run` co minutę.
+
+### Konfiguracja systemowego crona
+
+**Dla administratora / IT.** Dodaj do crontab systemowego, z konta użytkownika, na którym działa sklep (zalecane — uruchamianie co minutę):
+
+```bash
+* * * * * cd /ścieżka/do/prestashop && php bin/console inpost:cron:run >> var/logs/inpost-cron.log 2>&1
+```
+
+
+> **Uruchamianie ręczne / diagnostyka:**
+> - `inpost:categories:sync` — pełna synchronizacja kategorii i atrybutów
+> - `inpost:offer:sync` — pobranie statusów ofert z API
+> - `inpost:offer-events:sync` — synchronizacja zdarzeń ofert
+> - `inpost:orders:sync` — import zamówień z API
+> - `inpost:command:sync` — diagnostyka/finalizacja poleceń asynchronicznych
+> - `inpost:offer:attachments` — załączniki oferty (podgląd, `--sync`, `--add`, `--remove`)
+> - `inpost:mapping:suggest` — podpowiedzi mapowania kategorii (`-a` — atrybutów, `-s "fraza"` — wyszukiwanie)
+> - `inpost:cron:run --status` — podgląd zadań (włączone, interwał, ostatnie/następne uruchomienie), bez wykonywania
+
+---
+
+## Połączenie z API InPost
 
 Przejdź do strony konfiguracji modułu:
 
@@ -162,33 +400,52 @@ Przejdź do strony konfiguracji modułu:
 
 Strona konfiguracji jest podzielona na grupy widoczne w bocznej nawigacji: **Połączenie**, **Synchronizacja**, **Oferty i produkty**, **Wysyłka i płatność**, **E-maile**. Każdy panel ma własny przycisk **Zapisz**.
 
-### Skąd wziąć credentials (Client ID / Client Secret)
+Do połączenia potrzebujesz **Client ID** i **Client Secret** aplikacji z Merchant Portalu, z wpisanym **Redirect URI** i zaznaczonymi scope'ami — [Merchant Portal — aplikacja dla sklepu](#merchant-portal--aplikacja-dla-sklepu).
 
-**Client ID** i **Client Secret** generujesz samodzielnie w **Merchant Portalu InPost**: **[Merchant Portal](https://account.inpost-group.com/auth?client_id=merchant-portal&nrc=1)**. Szczegółowy przewodnik znajdziesz w **[dokumentacji API InPost](https://inpsa-api-portal.inpost-group.com/#)** — po wejściu kliknij pozycję **docs configuration**.
+### Środowisko produkcyjne — zmiana URL-i API
 
-W skrócie: zaloguj się do Merchant Portalu, utwórz nowy zestaw credentials (klienta OAuth2), jako **Redirect URI** podaj adres wyświetlany na stronie konfiguracji modułu (patrz uwaga niżej), a następnie skopiuj wygenerowane **Client ID** i **Client Secret** do panelu modułu.
+Dane z Merchant Portalu są **produkcyjne**, a moduł po instalacji wskazuje środowisko **testowe (staging)**. **Zanim klikniesz Połącz przez OAuth2**, zamień oba adresy w panelu **Ustawienia API** na produkcyjne i kliknij **Zapisz** — inaczej logowanie odbędzie się w środowisku testowym, które nie zna danych z portalu.
+
+| Pole | Produkcja (ustaw) | Staging (domyślny po instalacji) |
+|------|-------------------|----------------------------------|
+| Adres URL API | `https://api.inpost-group.com/inpsa` | `https://stage-api.inpost-group.com/inpsa` |
+| Adres URL usługi autoryzacji | `https://account.inpost-group.com` | `https://stage-account.inpost-group.com` |
+| Endpoint organizacji użytkownika | *(opcjonalne — zostaw puste)* | |
+
+**Przejście ze stagingu na produkcję** (jeśli moduł był wcześniej połączony ze środowiskiem testowym):
+
+1. Zamień oba URL-e na adresy produkcyjne.
+2. Kliknij **Zapisz**.
+3. Kliknij **Połącz przez OAuth2** — nowy przepływ OAuth2 dla produkcji.
+4. Kliknij **Odśwież listę organizacji** i wybierz organizację produkcyjną (może się różnić od staging).
+5. Kliknij **Testuj połączenie**.
+6. Wyłącz **Testowe podmienianie zdjęć**, jeśli było włączone (panel statusu przypomina o tym).
+
+> **Uwaga:** token OAuth2 jest powiązany ze środowiskiem — po zmianie URL-i połącz się ponownie.
+
+### Połączenie krok po kroku
 
 W grupie **Połączenie**, panel **Ustawienia API** (*API Settings*):
 
-1. Wpisz **Client ID** i **Client Secret** — wygenerowane w Merchant Portalu. Ze względów bezpieczeństwa pole Client Secret nie jest nigdy wyświetlane ponownie — pozostaw je puste, jeśli nie chcesz go zmieniać. Kliknij **Zapisz** przed użyciem przycisków połączenia.
-2. Sprawdź **Adres URL API** i **Adres URL usługi autoryzacji** — domyślnie wskazują na środowisko **staging**. Na produkcji zamień je na adresy produkcyjne (zobacz niżej).
-3. Kliknij **Połącz przez OAuth2** — inicjuje przepływ OAuth2. Po połączeniu panel pokazuje zielony komunikat **„OAuth2 połączony”** i przycisk **Rozłącz OAuth2**.
+1. Sprawdź, czy **Adres URL API** i **Adres URL usługi autoryzacji** wskazują **produkcję** ([powyżej](#środowisko-produkcyjne--zmiana-url-i-api)).
+2. Wpisz **Client ID** i **Client Secret** — wygenerowane w Merchant Portalu. Ze względów bezpieczeństwa pole Client Secret nie jest nigdy wyświetlane ponownie — pozostaw je puste, jeśli nie chcesz go zmieniać. Kliknij **Zapisz** przed użyciem przycisków połączenia.
+3. Kliknij **Połącz przez OAuth2** — otworzy się strona logowania InPost. Zaloguj się kontem Merchant Portalu i zatwierdź dostęp aplikacji (ekran zgody). Po powrocie panel pokazuje zielony komunikat **„OAuth2 połączony”** i przycisk **Rozłącz OAuth2**.
 4. Kliknij **Odśwież listę organizacji** — pobiera listę organizacji z API InPost.
-5. Wybierz **Organizację** — to identyfikator organizacji, w ramach której wystawiasz oferty.
+5. Wybierz **Organizację** — to identyfikator organizacji, w ramach której wystawiasz oferty — i kliknij **Zapisz**.
 6. Kliknij **Testuj połączenie** — weryfikuje token i dostępność endpointów. Zielony komunikat = gotowość do pracy.
-7. **Jeśli test połączenia nie jest pozytywny** — sprawdź **Client ID / Client Secret**, upewnij się, że **URL-e API** wskazują właściwe środowisko (staging/produkcja), i połącz się ponownie. Zobacz też [Najczęstsze problemy](#8-najczęstsze-problemy).
+7. **Jeśli test połączenia nie jest pozytywny** — sprawdź **Client ID / Client Secret** i [scope'y](#wymagane-scopey), upewnij się, że **URL-e API** wskazują produkcję, i połącz się ponownie. Zobacz też [Najczęstsze problemy](#najczęstsze-problemy).
 
-> **Redirect URI (OAuth2).** Panel wyświetla gotowy **Adres przekierowania OAuth2 (Redirect URI)** w postaci `https://twoj-sklep/module/inpostvonhalsky/callback`. Skopiuj go przyciskiem **Kopiuj** i wklej jako Redirect URI w Merchant Portalu — adres musi być **identyczny**, inaczej logowanie OAuth2 się nie powiedzie.
+> **Redirect URI (OAuth2).** Panel wyświetla gotowy **Adres przekierowania OAuth2 (Redirect URI)** w postaci `https://twoj-sklep/module/inpostvonhalsky/callback`. Skopiuj go przyciskiem **Kopiuj** i wklej jako Redirect URI w Merchant Portalu — adres musi być **identyczny**, inaczej logowanie OAuth2 się nie powiedzie ([Pułapki Redirect URI](#pułapki-redirect-uri)).
 
 ![Ustawienia API — dane uwierzytelniające i połączenie OAuth2](screenshots/02-api-settings.png)
 
-| Pole | Wartość domyślna (staging) |
-|------|----------------------------|
-| Adres URL API | `https://stage-api.inpost-group.com/inpsa` |
-| Adres URL usługi autoryzacji | `https://stage-account.inpost-group.com` |
-| Endpoint organizacji użytkownika | *(opcjonalne — endpoint listy organizacji użytkownika)* |
-
 > **ID produktu zastępczego** i **Szczegółowe logowanie API** to pola opcjonalne. Produkt zastępczy (indeks produktu) jest używany w zamówieniu, gdy pozycji zamówienia nie da się dopasować do żadnego produktu sklepu. Szczegółowe logowanie zapisuje żądania i odpowiedzi API do `var/logs/inpost.log` (diagnostyka).
+
+---
+
+## Ustawienia ofert
+
+W grupie **Oferty i produkty** konfiguracji modułu ustawiasz dane wspólne dla wszystkich ofert. Zrób to przed wystawieniem pierwszej oferty.
 
 ### Domyślne mapowanie pól produktu
 
@@ -234,7 +491,7 @@ Cena oferty powstaje w trzech krokach:
 
 | Ustawienie | Domyślnie | Uwagi |
 |------------|-----------|-------|
-| **Grupa klientów cen w InPost** | *brak — cena sklepu* | Utwórz grupę (np. „InPost”) bez klientów i ustaw dla niej ceny InPost w Katalogu (ceny specjalne albo reguły cen katalogowych). Produkty bez takiej ceny dostają zwykłą cenę |
+| **Grupa klientów cen w InPost** | *brak — cena sklepu* | Utwórz grupę (np. „InPost”) bez klientów i ustaw dla niej ceny InPost w Katalogu (ceny specjalne albo reguły cen katalogowych). Produkty bez takiej ceny dostają zwykłą cenę. Krok po kroku: [Grupa klientów jako cennik InPost](#grupa-klientów-jako-cennik-inpost--krok-po-kroku) |
 | **Zmiana ceny (%)** | 0 | |
 | **Zaokrąglenie** | Brak | Stosowane po zmianie ceny |
 
@@ -247,112 +504,37 @@ Przykład: cena sklepu 100,00, +5%, zaokrąglenie do ,99 → cena w InPost 105,9
 
 ![Panel Ceny w InPost — grupa klientów, zmiana ceny, zaokrąglenie](screenshots/26-inpost-prices-settings.png)
 
-#### Grupa klientów jako cennik InPost — krok po kroku
-
-Grupa klientów służy tu tylko jako **cennik**: nie przypisujesz do niej żadnych klientów, a moduł liczy ceny ofert tak, jakby kupował ktoś z tej grupy. Zwykli klienci sklepu nic z tego nie widzą.
-
-**1. Utwórz grupę** — **Preferencje → Klienci**, zakładka **Grupy** (u góry strony) → **Dodaj nową grupę**.
-
-![Preferencje → Klienci → Grupy — lista grup z grupą „Inpost”](screenshots/27-ps-customer-groups.png)
-
-- **Nazwa**: np. „InPost”.
-- **Rabat** (%): rabat na **wszystkie** produkty w InPost (np. `10` = wszystko o 10% taniej niż w sklepie). Zostaw `0`, jeśli ceny ustawiasz tylko dla wybranych produktów.
-- **Metoda wyświetlania cen**, **Pokaż ceny**: bez znaczenia dla modułu — moduł zawsze liczy cenę brutto.
-
-![Nowa grupa klientów — nazwa i rabat grupy](screenshots/28-ps-group-add.png)
-
-**2. Wybierz grupę w module** — panel **Ceny w InPost** → **Grupa klientów cen w InPost** → *InPost* → **Zapisz**. Oferty od razu się przeliczają.
-
-**3. (Opcjonalnie) Ceny dla wybranych produktów** — **Katalog → Produkty** → produkt → zakładka **Ceny** → **Ceny specyficzne** → **Dodaj cenę specyficzną**:
-
-- w **Warunkach** wybierz grupę **InPost** (oraz wariant, jeśli cena dotyczy jednej kombinacji),
-- w sekcji **Wpływ na cenę** ustaw **rabat** (kwotowy lub %) albo włącz **Edytuj cenę specyficzną** → **Cena ostateczna (netto)**,
-- opcjonalnie daty od–do (promocja czasowa).
-
-> **Uwaga — netto.** **Cena ostateczna** w cenie specyficznej jest wpisywana **bez VAT**. Żeby w InPost wyszło 99,00 zł brutto przy 23% VAT, wpisz 80,49. (Cena ręczna na ofercie w module jest wpisywana **brutto**.)
-
-![Cena specyficzna produktu dla grupy InPost — cena ostateczna netto](screenshots/29-ps-specific-price.png)
-
-**4. (Opcjonalnie) Reguła dla całego katalogu** — **Katalog → Rabaty → Reguły cenowe katalogu → Dodaj nowy**: nazwa, **Grupa: InPost**, **Obniżka** (np. 10 %), opcjonalnie daty od–do. W PrestaShop 8.2 reguła obejmuje cały katalog (formularz nie ma warunków, np. kategorii) — do wybranych produktów użyj cen specyficznych.
-
-![Reguła cenowa katalogu dla grupy InPost](screenshots/30-ps-catalog-price-rule.png)
-
-**Jak liczona jest cena produktu przy wybranej grupie:**
-
-| Produkt | Ustawienie w PrestaShop | Cena w InPost |
-|---------|-------------------------|---------------|
-| A | cena specyficzna dla grupy InPost: cena ostateczna 80,49 netto | 99,00 zł brutto |
-| B | cena specyficzna dla grupy InPost: −10% | cena sklepu −10% |
-| C | nic dla grupy InPost | **zwykła cena sklepu** (z rabatem grupy, jeśli ustawiony) |
-| D | promocja dla **Wszystkich grup** | promocja obowiązuje też w InPost |
-
-Na wynik nakładana jest jeszcze **Zmiana ceny (%)** i **Zaokrąglenie** z panelu Ceny w InPost. Cena ręczna na ofercie ma pierwszeństwo przed wszystkim powyżej.
-
-### Productization — automatyczne uzupełnianie danych oferty z katalogu InPost
-
-Funkcja **Productization** uzupełnia pola oferty oraz atrybuty kategorii danymi z katalogu produktów InPost, na podstawie kodu **EAN** produktu (endpoint `/hints`). Działa przy ręcznym tworzeniu oferty i przy masowym wystawianiu.
-
-![Panel Produktyzacja w konfiguracji modułu](screenshots/04-productization-settings.png)
-
-#### Włączanie i wyłączanie Productization
-
-Funkcję kontroluje przełącznik **Włącz produktyzację z InPost** w panelu **Produktyzacja**:
-
-- **Wyłączone (domyślnie)** — pola oferty uzupełniane są wyłącznie z danych PrestaShop (mapowanie pól produktu i źródła atrybutów). Włącz świadomie, jeśli chcesz korzystać z katalogu InPost.
-- **Włączone** — przy tworzeniu oferty moduł odpytuje API InPost po EAN produktu i uzupełnia **puste** pola: nazwę, markę, model, opis, wymiary oraz atrybuty kategorii. Wartości można edytować przed wysłaniem.
-
-> **Kolejność źródeł wartości atrybutów:** najpierw [źródło z PrestaShop](#źródła-wartości-atrybutów) (cecha / atrybut / pole produktu), potem podpowiedź z katalogu InPost (tylko dla atrybutów, które są jeszcze puste), na końcu wpis ręczny.
-
-#### Dopasowanie atrybutów po nazwie (fallback)
-
-Przełącznik **Dopasowanie atrybutu po nazwie** (domyślnie włączony) kontroluje dopasowanie atrybutów zwróconych przez `/hints` do atrybutów wybranej kategorii InPost:
-
-- **Włączony (zalecane)** — najpierw po **UUID**, a jeśli to nie zadziała — po **znormalizowanej nazwie** (np. „Kolor”, „Rodzaj”). `/hints` często zwraca atrybuty z innej przestrzeni katalogu niż kategoria oferty — fallback po nazwie zapewnia, że wartości zostają uzupełnione.
-- **Wyłączony** — wyłącznie dopasowanie po UUID.
-
-**Czas przechowywania podpowiedzi w cache (sekundy)** — czas przechowywania odpowiedzi `/hints` w bazie (domyślnie `86400` = 24 h). Cache przechowuje trafienia i „brak wyniku”; błędy przejściowe API nie są buforowane.
-
-#### Picker Productization na formularzu oferty
-
-Przy włączonej funkcji na formularzu oferty pojawia się przycisk **Uzupełnij z katalogu InPost**:
-
-1. Moduł szuka produktu w katalogu InPost po **EAN** (a jeśli brak — po nazwie).
-2. Wyświetla listę dopasowań (nazwa, marka, EAN, liczba atrybutów).
-3. Po wybraniu pozycji uzupełniane są **puste** pola oferty i atrybuty kategorii (zaznacz **Nadpisz istniejące wartości**, aby nadpisać już wypełnione).
-4. Oferta pozostaje szkicem (DRAFT) — nic nie jest wysyłane do InPost automatycznie.
-
-> **Auto-mapowanie kategorii.** Jeśli produkt nie ma jeszcze zmapowanej kategorii InPost, a dopasowanie z katalogu wskazuje na kategorię już zsynchronizowaną — moduł utworzy mapowanie kategorii automatycznie przy tworzeniu szkiców.
-
-### Środowisko produkcyjne — zmiana URL-i API
-
-Moduł domyślnie wskazuje na środowisko **staging** InPost. Przed przejściem na produkcję zamień adresy API w panelu **Ustawienia API**.
-
-| Pole | Staging (domyślny) | Produkcja |
-|------|--------------------|-----------|
-| Adres URL API | `https://stage-api.inpost-group.com/inpsa` | `https://api.inpost-group.com/inpsa` |
-| Adres URL usługi autoryzacji | `https://stage-account.inpost-group.com` | `https://account.inpost-group.com` |
-
-**Procedura przejścia na produkcję:**
-
-1. Zamień oba URL-e na adresy produkcyjne.
-2. Kliknij **Zapisz**.
-3. Kliknij **Połącz przez OAuth2** — nowy przepływ OAuth2 dla produkcji.
-4. Kliknij **Odśwież listę organizacji** i wybierz organizację produkcyjną (może się różnić od staging).
-5. Kliknij **Testuj połączenie**.
-6. Wyłącz **Testowe podmienianie zdjęć**, jeśli było włączone (panel statusu przypomina o tym).
-
-> **Uwaga:** token OAuth2 jest powiązany ze środowiskiem — po zmianie URL-i połącz się ponownie. Dokładne adresy produkcyjne potwierdź z InPost.
-
 ---
 
-## 3 Kategorie i atrybuty
+## Kategorie i atrybuty
 
-InPost posiada własne drzewo kategorii, a każda kategoria końcowa (liść) — własny zestaw **atrybutów** (np. „Rozmiar”, „Kolor”, „Materiał”, „Wiek dziecka”), niektóre wymagane. Cron pobiera kategorie i atrybuty automatycznie (domyślnie codziennie o 02:00). Twoja praca to:
+InPost posiada własne drzewo kategorii, a każda kategoria końcowa (liść) — własny zestaw **atrybutów** (np. „Rozmiar”, „Kolor”, „Materiał”, „Wiek dziecka”), niektóre wymagane. Cron pobiera kategorie i atrybuty automatycznie (domyślnie raz na dobę; pierwsze pobranie — [niżej](#pierwsze-pobranie-kategorii)). Twoja praca to:
 
 1. wskazać, której kategorii InPost odpowiada każda kategoria sklepu ([Mapowanie kategorii](#mapowanie-kategorii), z pomocą [asystenta](#asystent-sklep--inpost)),
 2. wskazać, skąd w PrestaShop brać wartość każdego atrybutu InPost ([Źródła wartości atrybutów](#źródła-wartości-atrybutów), z pomocą [asystenta atrybutów](#asystent-atrybutów)).
 
 Potem oferty wypełniają się same.
+
+### Pierwsze pobranie kategorii
+
+Kategorie i atrybuty InPost są pobierane automatycznie **raz na dobę**. Pierwsze pobranie następuje przy pierwszym uruchomieniu crona — ale tylko wtedy, gdy moduł jest już [połączony z InPost](#połączenie-z-api-inpost). Jeśli cron działał wcześniej (np. IT uruchomiło go przed połączeniem), pierwsza próba się nie powiodła, a kolejna nastąpi **po 24 godzinach** — do tego czasu **Mapowanie kategorii** pokazuje puste drzewo.
+
+Żeby pobrać kategorie od razu, wybierz jeden ze sposobów:
+
+**Sposób A — komenda (IT).** Administrator uruchamia na serwerze jednorazowo:
+
+```bash
+cd /ścieżka/do/prestashop && php bin/console inpost:categories:sync
+```
+
+**Sposób B — tymczasowa zmiana harmonogramu (Ty).**
+
+1. **Konfiguracja → Synchronizacja**, panel **Ustawienia crona synchronizacji kategorii**.
+2. W polu **Wyrażenie cron** wpisz `*/5 * * * *` (co 5 minut) i kliknij **Zapisz**.
+3. Poczekaj kilka minut — cron pobierze kategorie przy najbliższym uruchomieniu. Postęp widać w **Status → Zadania w tle** (zadanie `category_sync`).
+4. Gdy drzewo kategorii jest widoczne, **przywróć** wartość `0 2 * * *` i kliknij **Zapisz** — inaczej kategorie będą pobierane co 5 minut.
+
+✅ **Sukces, gdy** w **Mapowaniu kategorii** widzisz drzewo kategorii InPost.
 
 ### Mapowanie kategorii
 
@@ -434,9 +616,24 @@ Własne (niestandardowe) wartości cech w produktach są dopasowywane po nazwie 
 
 ---
 
-## 4 Publikacja oferty
+## Publikacja oferty
 
 Są dwie ścieżki tworzenia ofert. **Ścieżka A (masowa)** jest szybsza — szkice tworzone są automatycznie z danych produktów PrestaShop.
+
+> **Zacznij od pilotażu.** Pierwszy raz wystaw 1–3 produkty i poczekaj na status **PUBLISHED** — dopiero potem wystawiaj cały katalog ([krok 9](#krok-9--pilotaż-13-produkty)).
+
+### EAN — kiedy wymagany, kiedy opcjonalny
+
+Podanie EAN nie zawsze jest obowiązkowe. Ofertę można wystawić na dwa sposoby:
+
+- podając **EAN**, **albo**
+- podając **markę + kod producenta (MPN)** jednocześnie.
+
+Jeśli EAN jest podany, moduł go waliduje: dozwolone są tylko cyfry, długość **8 (EAN-8), 12 (UPC-A) lub 13 (EAN-13)**, a suma kontrolna (modulo 10) musi się zgadzać. EAN jest też wykorzystywany przez [Productization](#productization--automatyczne-uzupełnianie-danych-oferty-z-katalogu-inpost) do uzupełniania danych oferty z katalogu InPost.
+
+> **Kombinacje.** Oferta wariantu (np. koszulki w rozmiarze M) używa **wyłącznie własnego EAN kombinacji** — EAN produktu nie jest kopiowany, bo InPost nie pozwala zmienić EAN raz nadanego ofercie, a każdy wariant musi mieć inny. Wariant bez EAN potrzebuje marki i MPN.
+
+> **Skąd moduł bierze MPN, EAN i markę** — ustawisz w panelu [Domyślne mapowanie pól produktu](#domyślne-mapowanie-pól-produktu) (domyślnie: pola *Kod producenta (MPN)*, *EAN-13* i *Marka (producent)* produktu).
 
 ### Ścieżka A — masowe wystawienie z listy produktów („Wystaw w InPost”)
 
@@ -545,7 +742,7 @@ Ceny, stany, cechy i zdjęcia zmieniasz **w katalogu PrestaShop**, a moduł prop
 | **Zdjęcia** | Katalog → produkt → zdjęcia | Oferta oznaczona do ponownej synchronizacji (oferta wariantu — zdjęcia kombinacji) |
 | **Pozostałe pola oferty** | **InPost von Halsky → Oferty → edycja** | Zapis z wyłączonym „Oznacz jako roboczy” oznacza ofertę do synchronizacji |
 
-> Zdjęcia muszą być dostępne pod adresem **HTTPS** — obrazy po HTTP InPost odrzuca. Na środowiskach testowych pomocny jest panel **Testowe podmienianie zdjęć** (patrz [Ustawienia dodatkowe](#10-ustawienia-dodatkowe)).
+> Zdjęcia muszą być dostępne pod adresem **HTTPS** — obrazy po HTTP InPost odrzuca. Na środowiskach testowych pomocny jest panel **Testowe podmienianie zdjęć** (patrz [Ustawienia dodatkowe](#ustawienia-dodatkowe)).
 
 ### Zmiana kategorii oferty
 
@@ -571,6 +768,352 @@ Istniejącą ofertę można przenieść do innej kategorii InPost: w edycji ofer
 **Zamknięta oferta istniejąca w InPost** — InPost nie pozwala usunąć oferty, więc jest usuwana **tylko z modułu**: w InPost pozostaje zamknięta, a jej stan i cena przestają być aktualizowane. Okno potwierdzenia mówi to wprost; każde takie usunięcie jest zapisywane w logu z identyfikatorem oferty InPost.
 
 > **Chcesz zakończyć sprzedaż?** Najpierw **zamknij** ofertę (Close), dopiero potem ją usuń. Zamówienia z usuniętej oferty nadal trafiają do właściwego produktu.
+
+---
+
+## Statusy ofert — co dalej
+
+| Status | Znaczenie | Następna akcja |
+|--------|-----------|----------------|
+| **DRAFT** (Wersja robocza) | Oferta lokalna, niesynchronizowana z API | Uzupełnij pola i wyłącz „Oznacz jako roboczy” albo kliknij **Wyślij do InPost** |
+| **PENDING** (Oczekująca) | Wysłano do InPost; InPost tworzy / weryfikuje ofertę | Poczekaj — cron zdarzeń i poller poleceń zaktualizują status |
+| **PUBLISHED** (Aktywna w InPost) | Oferta widoczna dla kupujących | Aktualizuj ceny / stany w PrestaShop — cron wyśle zmiany automatycznie |
+| **REJECTED** (Odrzucona przez InPost) | Oferta odrzucona przez moderację / walidację InPost | Otwórz ofertę → sprawdź **błędy walidacji InPost** → popraw → wyślij ponownie |
+| **SOLDOUT** (Wyprzedana) | Stan magazynowy = 0 | Uzupełnij stan w PrestaShop — cron zaktualizuje ofertę |
+| **CLOSED** (Zamknięta) | Oferta zamknięta | **Otwórz ponownie ofertę**, jeśli chcesz wznowić sprzedaż |
+| **ERROR_NOT_CREATED** (Nieutworzona — błąd) | Tworzenie oferty nie powiodło się mimo ponowień | Popraw dane i wyślij ponownie (patrz Command Status) |
+
+> **Status walidacji** jest osobny od statusu oferty: na liście ofert i w formularzu widać, czy oferta jest **Poprawna** / **Niepoprawna** (lokalna walidacja przed wysłaniem — m.in. wymagane atrybuty) oraz błędy walidacji zwrócone przez InPost.
+
+### Zamknięcie i wznowienie oferty (Close / Reopen)
+
+- **Zamknij ofertę** — dla oferty **PUBLISHED** albo **SOLDOUT**. Wysyła żądanie zamknięcia do API; status zostanie zaktualizowany z API.
+- **Otwórz ponownie ofertę** — dla oferty **CLOSED**. Wznawia sprzedaż bez tworzenia nowej oferty.
+
+Oba przyciski są w formularzu oferty i wymagają, aby oferta była wcześniej wysłana do InPost. Na liście ofert te same akcje działają zbiorczo (**Zamknij zaznaczone**, **Otwórz ponownie zaznaczone**). Tylko zamkniętą ofertę można usunąć (zob. [Lista ofert i usuwanie](#lista-ofert-i-usuwanie)).
+
+### Command Status — status polecenia wysłania oferty
+
+Tworzenie oferty w InPost jest **asynchroniczne**: po wysłaniu moduł zapisuje identyfikator polecenia i pilnuje jego zakończenia:
+
+| Command Status | Znaczenie |
+|----------------|-----------|
+| **PENDING** | Polecenie wysłane — InPost jeszcze je przetwarza |
+| **SUCCESS** | InPost potwierdził utworzenie oferty — status oferty zaktualizuje się automatycznie |
+| **FAILURE** | InPost odrzucił polecenie — oferta **nie powstała**; powód jest zapisany przy ofercie |
+
+#### Automatyczne ponawianie prób
+
+Zadanie **pending_command_sync** (domyślnie co 3 min) monitoruje polecenia PENDING. Przy **FAILURE** czyści identyfikatory (oferta nie istnieje), zwiększa licznik prób i ponownie wysyła polecenie — maksymalnie **3 razy** (ustawienie **Maks. liczba ponowień tworzenia**). Błędy przejściowe (sieć/HTTP) nie zużywają prób. Oferty z trwałym błędem API (np. błędne dane) nie są wysyłane ponownie przy każdym przebiegu crona — wznowi je edycja lub ręczne wysłanie.
+
+#### Status ERROR_NOT_CREATED
+
+Po wyczerpaniu prób oferta dostaje status **ERROR_NOT_CREATED**. Zostaje w PrestaShop i wymaga interwencji:
+
+1. Sprawdź powód (pole błędu przy ofercie, panel statusu, `var/logs/inpost.log`). Najczęściej: zdjęcia niedostępne po **HTTPS**, zbyt długie wartości pól, niekompletny adres producenta.
+2. Popraw dane oferty.
+3. Wyślij ponownie (lub wyłącz „Oznacz jako roboczy” i zapisz).
+
+---
+
+## Odbiór zamówień
+
+**InPost von Halsky → Zamówienia**
+
+![InPost von Halsky → Zamówienia — lista zamówień](screenshots/10-orders-list.png)
+
+**Jak zamówienia trafiają do sklepu:**
+
+- **Zdarzenia zamówień** (domyślnie co 15 min) — każde uruchomienie czyta wszystkie zdarzenia od poprzedniego i od razu synchronizuje zamówienia, których dotyczą. Nowe zaakceptowane zamówienie dostaje zamówienie w sklepie w ciągu jednego interwału; anulowane / odrzucone w InPost anuluje zamówienie w sklepie. Przełącznik **Twórz zamówienia z eventów** (domyślnie włączony) — po wyłączeniu zdarzenia tylko odświeżają już zaimportowane zamówienia, a nowe czekają na import.
+- **Import zamówień** (domyślnie co 10 min) — przyrostowy: czyta zamówienia zmienione w InPost od ostatniego pełnego przebiegu; raz dziennie całą historię jako zabezpieczenie; za każdym razem ponawia do 10 zamówień jeszcze bez zamówienia w sklepie. **Zakres importu**: *Ciągły* (domyślnie) albo *Stałe okno* — zawsze zamówienia zmienione w ostatnich N dniach (domyślnie 30), stare nigdy nie są importowane.
+- Przycisk **Synchronizuj zamówienia** wymusza import ręcznie (działa ok. 25 s; resztę dokończy następne kliknięcie lub cron). Import ręczny i cron nigdy nie działają jednocześnie. **Zadania w tle** pokazują postęp.
+
+![Ustawienia importu zamówień — harmonogram, limit, zakres importu](screenshots/14-orders-sync-settings.png)
+
+![Ustawienia zdarzeń zamówień — tworzenie zamówień ze zdarzeń](screenshots/15-order-events-settings.png)
+
+### Kolumny listy zamówień
+
+| Kolumna | Opis |
+|---------|------|
+| ID | Identyfikator wewnętrzny |
+| Order Reference | Numer zamówienia PrestaShop |
+| ID zamówienia InPost | Identyfikator zamówienia w InPost (odnośnik do szczegółów) |
+| Status zamówienia InPost | Status po stronie InPost |
+| Status PrestaShop | Status zamówienia w sklepie; **ikona ostrzeżenia** z opisem, gdy zamówienie nie jest w PLN, ma pozycje bez VAT, produkty nieznalezione w sklepie lub sumę różną od InPost |
+| Razem / Liczba pozycji | Wartość i liczba pozycji |
+| Klient | Kupujący |
+| Date Created / Updated | Daty |
+
+Pasek narzędzi: **Synchronizuj zamówienia**, **Zadania w tle**, **Export** (CSV). Lupa w wierszu otwiera szczegóły.
+
+![Szczegóły zamówienia — produkty, klient, dostawa, dane do faktury, płatność](screenshots/11-order-detail.png)
+
+Szczegóły zawierają: zamówione produkty, dane klienta, **dostawę** (paczkomat / kurier, punkt odbioru, adres, koszt, przewidywaną datę), **Dane do faktury** (gdy kupujący poprosił o fakturę) oraz płatność.
+
+> **Jak tworzone jest zamówienie PrestaShop.**
+> - **Produkty i warianty** — pozycja zamówienia jest dopasowywana kolejno: po ofercie modułu, po `externalId` oferty (`ps_product_{id}` lub `ps_product_{id}_{kombinacja}`), po własnym indeksie kombinacji, po indeksie produktu. Pozycja, której nie da się dopasować, trafia na produkt zastępczy, a lista takich pozycji jest zapisywana w prywatnej notatce zamówienia.
+> - **Ceny** — dokładnie z InPost (w tym **koszt dostawy InPost** w kosztach wysyłki zamówienia), więc suma zamówienia w sklepie zgadza się z InPost. Zamówienie powstaje także przy stanie 0 (jest już opłacone).
+> - **Stany** — statusy InPost są mapowane na stany zamówień PrestaShop (opłacone, wysłane, dostarczone, anulowane).
+> - Powód, dla którego zamówienie w sklepie nie powstało, jest zapisywany i widoczny w panelu statusu i zadaniach w tle.
+
+### Dane do faktury i adresy
+
+- **Adres dostawy nigdy nie jest adresem do faktury.**
+- Gdy kupujący poprosił o fakturę, zamówienie dostaje osobny adres **„InPost Invoice”** z nazwą firmy, **NIP** (z prefiksem kraju, jeśli podany) i adresem do faktury — faktura PrestaShop jest wystawiana na firmę. E-mail do faktury trafia do prywatnej notatki zamówienia.
+- Bez danych do faktury adresem do faktury jest adres klienta z InPost (adres **„InPost Customer”**).
+- Numer mieszkania z adresów InPost trafia do drugiej linii adresu.
+- Zamówienie, dla którego nie da się utworzyć adresu dostawy lub faktury, nie jest tworzone (czytelny błąd, ponowienie przy następnym przebiegu).
+
+### Płatność InPost
+
+Zamówienia z InPost są zapisywane z ukrytą metodą płatności **„InPost von Halsky”** — nigdy nie jest oferowana w koszyku sklepu i nie zależy od Twoich modułów płatności. Na zamówieniu i fakturze widać, jak kupujący zapłacił: „InPost - BLIK”, „InPost - Karta”, „InPost - Google Pay”, „InPost - Apple Pay”, „InPost - Pay by link”, „InPost - Limit zakupowy”, „InPost - Płatność odroczona”, „InPost - Za pobraniem”. Identyfikator płatności InPost jest zapisywany jako numer transakcji.
+
+![Panel Płatność InPost — status opłaconych zamówień](screenshots/16-inpost-payment.png)
+
+- **Status opłaconych zamówień** (grupa **Wysyłka i płatność**) — status nowych zamówień z InPost (domyślnie *Płatność zaakceptowana*).
+- Zamówienia **za pobraniem** dostają status *Oczekiwanie na płatność przy odbiorze* (bez zapisanej płatności).
+
+> **Wyłączanie e-maili do klienta.** InPost sam powiadamia kupującego. Aby PrestaShop nie wysyłał zdublowanych e-maili, włącz **Wstrzymuj e-maile do klientów dla zamówień InPost** (grupa **E-maile**) — patrz [Ustawienia dodatkowe](#ustawienia-dodatkowe).
+
+---
+
+## Karty przewozowe — Kompatybilność z modułem ShipX
+
+Ustawienia z grupy **Wysyłka i płatność** łączą zamówienia z InPost von Halsky z modułem przewozowym **InPost ShipX** (`inpostshipping`), który odpowiada za generowanie przesyłek i etykiet InPost.
+
+**Panel „Integracja z InPost ShipX”**
+- **Włącz integrację z ShipX** — dla przyjętych zamówień z InPost moduł tworzy w ShipX **rekordy wysyłki** i przygotowuje dane potrzebne do utworzenia przesyłki: **e-mail, adres i numer telefonu** odbiorcy (dla paczkomatu również identyfikator punktu odbioru).
+- **Automatycznie twórz przesyłkę po przyjęciu zamówienia** — gdy włączone, proces przebiega **w pełni automatycznie**: moduł od razu tworzy przesyłkę ShipX wraz z etykietą. Gdy wyłączone (ale integracja włączona) — tworzy jedynie **rekord roboczy** przesyłki, który dokańczasz ręcznie w module ShipX.
+- **Domyślny rozmiar paczki** — szablon ShipX (*Small = Gabaryt A*, *Medium = B*, *Large = C*, *X-Large*) dla przesyłek z zamówień. Domyślnie *Small*.
+
+> Przy automatycznym tworzeniu moduł korzysta z **domyślnego nadawcy oraz metody nadania (paczkomat / kurier / punkt)** skonfigurowanych w module **ShipX**.
+
+**Panel „Mapowanie wysyłki (InPost von Halsky → ShipX)”** — na którego przewoźnika ShipX kierować przesyłki:
+- **Dostawa do Paczkomatu → przewoźnik**,
+- **Dostawa kurierem → przewoźnik**.
+
+> Metodę płatności zamówień z InPost opisuje panel [Płatność InPost](#płatność-inpost) (dawne ustawienie „Payment mapping” zostało usunięte w 1.1.37).
+
+> **Wymagany moduł ShipX.** Integracja działa, gdy w sklepie zainstalowany jest moduł **InPost ShipX (`inpostshipping`)** i skonfigurowani są jego przewoźnicy. Integracja jest zweryfikowana z modułem **`inpostshipping` w wersji 2.16.2**. Konfigurację samego ShipX opisuje dokumentacja InPost: **[Dokumentacja InPost — PrestaShop](https://dokumentacja-inpost.atlassian.net/wiki/spaces/PL/pages/61669420/PrestaShop+1.7)**.
+
+---
+
+## Status integracji i zadania w tle
+
+**InPost von Halsky → Status** — jedna strona, która mówi, czy integracja działa i co poprawić. Nie łączy się z API InPost (pokazuje dane lokalne).
+
+![Status integracji — podsumowanie, kafelki i lista „Do naprawy”](screenshots/12-status-panel.png)
+
+- **Baner** — ogólny stan (działa / wymaga uwagi / nie działa).
+- **Kafelki** — konfiguracja (organizacja), synchronizacja (ostatni przebieg crona), oferty (opublikowane / wszystkie), zamówienia (7 dni).
+- **Do naprawy** — konkretne pozycje z przyciskiem **Otwórz**, np.: niezgodna wersja modułu (uruchom aktualizację), włączone testowe podmienianie zdjęć, oferty niezgodne z walidacją InPost, zamówienia z ostrzeżeniami (waluta, VAT, nieznalezione produkty), liczba ostrzeżeń z ostatnich 24 h.
+- **Szczegóły techniczne** (rozwijane) — środowisko (wersje, rozszerzenia PHP, SSL), połączenie InPost, harmonogram zadań (ostatnie/następne uruchomienie, czas trwania, wynik), kategorie i atrybuty, oferty, zdarzenia, zamówienia, najczęstsze błędy.
+- **Pobierz raport** — eksport stanu do JSON (bez haseł i tokenów) do przekazania wsparciu.
+
+Błędy i ostrzeżenia modułu są dodatkowo zapisywane w **dzienniku błędów** (30 dni) — panel liczy je i grupuje.
+
+**Zadania w tle** (przycisk na stronie statusu i na liście zamówień) pokazują na żywo każde zadanie cron: postęp (przetworzone / wszystkie), czas, szacowany czas do końca, utworzone zamówienia, błędy i ostatni błąd, wynik ostatniego przebiegu i następne uruchomienie.
+
+![Zadania w tle — postęp i wynik zadań cron](screenshots/13-background-jobs.png)
+
+> Trwający import zamówień i zadanie zdarzeń zamówień można **zatrzymać** z tego panelu (zatrzymuje się po bieżącym zamówieniu). Zadanie przerwane w połowie jest oznaczone jako „nie odpowiada”. Dla dostępu wyłącznie przez powłokę (np. Rancher) jest skrypt `scripts/ivh-rescue.php` (status, zatrzymanie / uruchomienie importu, czyszczenie `ps_log`).
+
+---
+
+## Najczęstsze problemy
+
+Zacznij od panelu **[Status](#status-integracji-i-zadania-w-tle)** — większość problemów jest tam wymieniona z przyciskiem przejścia do miejsca, które trzeba poprawić.
+
+| Problem | Rozwiązanie |
+|---------|-------------|
+| „No valid access token” / brak połączenia | Konfiguracja → Ustawienia API → sprawdź Client ID / Secret → połącz się ponownie |
+| Błąd przy logowaniu OAuth2 (redirect URI) | Redirect URI w portalu różni się od adresu z modułu — [Pułapki Redirect URI](#pułapki-redirect-uri) |
+| Logowanie OAuth2 odrzuca poprawne Client ID / Secret | Moduł wskazuje staging — ustaw [adresy produkcyjne](#środowisko-produkcyjne--zmiana-url-i-api) i połącz się ponownie |
+| Połączenie działa, ale operacje kończą się błędem uprawnień (403) | Aplikacja w portalu nie ma wszystkich [scope'ów](#wymagane-scopey) — zaznacz je, **Zapisz zmiany**, rozłącz i połącz OAuth2 ponownie |
+| Puste drzewo w Mapowaniu kategorii / brak kategorii w formularzu oferty | Kategorie nie zostały jeszcze pobrane — [Pierwsze pobranie kategorii](#pierwsze-pobranie-kategorii); sprawdź też, czy cron działa. Produkt potrzebuje zmapowanej **domyślnej** kategorii |
+| Oferty / zamówienia nie pojawiają się lub nie aktualizują | Sprawdź, czy cron `inpost:cron:run` działa co minutę (Status → Synchronizacja, Zadania w tle) |
+| Oferta niepoprawna — „Wymagany atrybut … nie ma wartości” | Ustaw źródło atrybutu w Mapowaniu kategorii albo wpisz wartość w zakładce *Atrybuty InPost* |
+| Wartość atrybutu z PrestaShop nie trafia do oferty | Zakładka *Atrybuty InPost* pokazuje powód: brak wartości cechy, wartość spoza listy InPost (dopasuj w oknie źródła) albo produkt z kombinacjami w ofercie na cały produkt |
+| Oferta odrzucona (REJECTED) | Oferty → edycja → błędy walidacji InPost |
+| Oferta ERROR_NOT_CREATED | Sprawdź powód przy ofercie / `var/logs/inpost.log`; najczęściej zdjęcia po HTTP zamiast HTTPS lub za długie pola |
+| Zamówienie z InPost nie ma zamówienia w sklepie | Status / Zadania w tle pokazują powód (np. produkt niedostępny do zamówienia); import ponawia takie zamówienia |
+| Moduł zgłasza niezgodną wersję | Moduły → Menedżer modułów → **Aktualizuj** przy InPost von Halsky |
+| Zmiany konfiguracji nie działają | Wyczyść cache PrestaShop (Zaawansowane → Wydajność → Wyczyść cache) |
+| Menu InPost von Halsky niewidoczne | Sprawdź uprawnienia profilu pracownika oraz czy moduł jest zainstalowany i włączony |
+
+### Pułapki Redirect URI
+
+Logowanie OAuth2 kończy się błędem (np. *redirect_uri mismatch* / *invalid redirect*), gdy Redirect URI w aplikacji w portalu **choć trochę** różni się od adresu pokazywanego przez moduł. Najczęstsze różnice:
+
+| Pułapka | Przykład błędu | Jak powinno być |
+|---------|----------------|-----------------|
+| `http` zamiast `https` | `http://sklep.pl/module/inpostvonhalsky/callback` | `https://sklep.pl/module/inpostvonhalsky/callback` |
+| `www` vs bez `www` | `https://www.sklep.pl/...` przy sklepie działającym na `https://sklep.pl` | Domena dokładnie taka jak w adresie sklepu |
+| Ukośnik na końcu | `.../callback/` | `.../callback` |
+| Prefiks językowy | `https://sklep.pl/pl/module/inpostvonhalsky/callback` | Dokładnie adres z panelu modułu (z prefiksem tylko, jeśli moduł go pokazuje) |
+| Literówka lub spacja przy wklejaniu | ` https://sklep.pl/...` | Skopiuj przyciskiem **Kopiuj** w module i wklej bez zmian |
+
+> Najpewniej: **zawsze kopiuj adres przyciskiem Kopiuj** z panelu **Ustawienia API**, nie wpisuj go ręcznie. Po zmianie Redirect URI w portalu kliknij **Zapisz zmiany**.
+
+### Kontakt ze wsparciem
+
+Jeśli problem nie ustępuje:
+
+1. W **InPost von Halsky → Status** kliknij **Pobierz raport** (eksport stanu integracji bez haseł i tokenów).
+2. Skontaktuj się ze swoim opiekunem w InPost i dołącz raport, opis problemu oraz zrzut ekranu z komunikatem błędu.
+
+### Logi modułu
+
+| Log | Zawartość |
+|-----|-----------|
+| Panel **Status** (dziennik błędów, 30 dni) | Pogrupowane błędy i ostrzeżenia modułu |
+| `var/logs/inpost.log` | Szczegóły API po włączeniu **Szczegółowego logowania API** |
+| Zaawansowane → Logi (`ps_log`) | Błędy hooków i crona, usunięcia ofert istniejących w InPost, zmiany kategorii ofert, wstrzymane e-maile |
+| `var/logs/*-YYYY-MM-DD.log` | Standardowe logi aplikacji PrestaShop |
+
+---
+
+## Zadania cron — harmonogram
+
+Harmonogramy zadań ustawisz w konfiguracji modułu, w grupie **Synchronizacja** (każdy panel pokazuje ostatnie i następne uruchomienie). Wszystkie zadania uruchamia jedno polecenie `inpost:cron:run`, wywoływane co minutę ([Cron](#cron--automatyczna-synchronizacja)). Harmonogram zadania liczony jest od jego poprzedniego uruchomienia — np. `0 2 * * *` dla kategorii oznacza „raz na dobę”, a nie „dokładnie o 02:00”.
+
+| Zadanie (klucz) | Domyślny harmonogram | Co robi |
+|-----------------|----------------------|---------|
+| `category_sync` | raz na dobę | Pobiera drzewo kategorii i atrybutów (z opcjami słowników) z API InPost; deaktywuje kategorie osierocone |
+| `offer_event_sync` | co 20 min | Pobiera zdarzenia ofert i odświeża ich statusy oraz walidację z API |
+| `offer_sync` | co 10 min | Wysyła oferty zmienione lokalnie (ceny, stany, zdjęcia, atrybuty) do API InPost |
+| `order_sync` | co 10 min | Przyrostowy import zamówień z InPost i tworzenie ich w PrestaShop |
+| `order_event_sync` | co 15 min | Zdarzenia zamówień: nowe zamówienia, zmiany statusów, anulowania |
+| `pending_command_sync` | co 3 min | Finalizuje asynchroniczne polecenia tworzenia ofert (SUCCESS/FAILURE, ponowienia) |
+| `offer_attachment_sync` | co 3 min | Wysyła załączniki ofert z kolejki, sprawdza wgrane pliki i ponawia nieudane usunięcia |
+
+---
+
+## Ustawienia dodatkowe
+
+### Wystawianie zbiorcze (grupa Oferty i produkty)
+
+Panel **Wystawianie zbiorcze** — **Włącz wystawianie zbiorcze z listy produktów** (domyślnie włączone) dodaje akcję „Wystaw w InPost” do listy produktów; **Rozmiar paczki** (*Batch size*, domyślnie 25) to liczba produktów / wariantów przetwarzanych w jednej partii.
+
+### Testowe podmienianie zdjęć (grupa Oferty i produkty)
+
+Wyłącznie do testów: podmienia każdy URL zdjęcia oferty na stały, publicznie dostępny adres, aby InPost mógł pobrać zdjęcia, gdy sklep nie jest publicznie osiągalny (np. za VPN). Domyślnie wyłączone; panel statusu przypomina o włączonym podmienianiu.
+
+### Wstrzymywanie e-maili do klienta (grupa E-maile)
+
+Panel **E-maile do klientów** pozwala wstrzymać wybrane e-maile PrestaShop dla zamówień z InPost (InPost sam powiadamia kupującego):
+
+- **Wstrzymuj e-maile do klientów dla zamówień InPost** — główny przełącznik (domyślnie wyłączony).
+- **Wstrzymywane typy e-maili** — potwierdzenie zamówienia, zmiana statusu, wysyłka/śledzenie, korekta, komentarz do zamówienia, produkt wirtualny (domyślnie: potwierdzenie, zmiana statusu, wysyłka, korekta).
+- **Loguj wstrzymane e-maile** — wpis w logu przy każdym wstrzymanym e-mailu (domyślnie włączone).
+
+---
+
+## Funkcje zaawansowane
+
+Funkcje poniżej nie są potrzebne do wystawienia pierwszej oferty. Sięgnij po nie, gdy podstawowa integracja działa.
+
+### Productization — automatyczne uzupełnianie danych oferty z katalogu InPost
+
+Funkcja **Productization** uzupełnia pola oferty oraz atrybuty kategorii danymi z katalogu produktów InPost, na podstawie kodu **EAN** produktu (endpoint `/hints`). Działa przy ręcznym tworzeniu oferty i przy masowym wystawianiu.
+
+![Panel Produktyzacja w konfiguracji modułu](screenshots/04-productization-settings.png)
+
+#### Włączanie i wyłączanie Productization
+
+Funkcję kontroluje przełącznik **Włącz produktyzację z InPost** w panelu **Produktyzacja**:
+
+- **Wyłączone (domyślnie)** — pola oferty uzupełniane są wyłącznie z danych PrestaShop (mapowanie pól produktu i źródła atrybutów). Włącz świadomie, jeśli chcesz korzystać z katalogu InPost.
+- **Włączone** — przy tworzeniu oferty moduł odpytuje API InPost po EAN produktu i uzupełnia **puste** pola: nazwę, markę, model, opis, wymiary oraz atrybuty kategorii. Wartości można edytować przed wysłaniem.
+
+> **Kolejność źródeł wartości atrybutów:** najpierw [źródło z PrestaShop](#źródła-wartości-atrybutów) (cecha / atrybut / pole produktu), potem podpowiedź z katalogu InPost (tylko dla atrybutów, które są jeszcze puste), na końcu wpis ręczny.
+
+#### Dopasowanie atrybutów po nazwie (fallback)
+
+Przełącznik **Dopasowanie atrybutu po nazwie** (domyślnie włączony) kontroluje dopasowanie atrybutów zwróconych przez `/hints` do atrybutów wybranej kategorii InPost:
+
+- **Włączony (zalecane)** — najpierw po **UUID**, a jeśli to nie zadziała — po **znormalizowanej nazwie** (np. „Kolor”, „Rodzaj”). `/hints` często zwraca atrybuty z innej przestrzeni katalogu niż kategoria oferty — fallback po nazwie zapewnia, że wartości zostają uzupełnione.
+- **Wyłączony** — wyłącznie dopasowanie po UUID.
+
+**Czas przechowywania podpowiedzi w cache (sekundy)** — czas przechowywania odpowiedzi `/hints` w bazie (domyślnie `86400` = 24 h). Cache przechowuje trafienia i „brak wyniku”; błędy przejściowe API nie są buforowane.
+
+#### Picker Productization na formularzu oferty
+
+Przy włączonej funkcji na formularzu oferty pojawia się przycisk **Uzupełnij z katalogu InPost**:
+
+1. Moduł szuka produktu w katalogu InPost po **EAN** (a jeśli brak — po nazwie).
+2. Wyświetla listę dopasowań (nazwa, marka, EAN, liczba atrybutów).
+3. Po wybraniu pozycji uzupełniane są **puste** pola oferty i atrybuty kategorii (zaznacz **Nadpisz istniejące wartości**, aby nadpisać już wypełnione).
+4. Oferta pozostaje szkicem (DRAFT) — nic nie jest wysyłane do InPost automatycznie.
+
+> **Auto-mapowanie kategorii.** Jeśli produkt nie ma jeszcze zmapowanej kategorii InPost, a dopasowanie z katalogu wskazuje na kategorię już zsynchronizowaną — moduł utworzy mapowanie kategorii automatycznie przy tworzeniu szkiców.
+
+### Grupa klientów jako cennik InPost — krok po kroku
+
+Grupa klientów służy tu tylko jako **cennik**: nie przypisujesz do niej żadnych klientów, a moduł liczy ceny ofert tak, jakby kupował ktoś z tej grupy. Zwykli klienci sklepu nic z tego nie widzą.
+
+**1. Utwórz grupę** — **Preferencje → Klienci**, zakładka **Grupy** (u góry strony) → **Dodaj nową grupę**.
+
+![Preferencje → Klienci → Grupy — lista grup z grupą „Inpost”](screenshots/27-ps-customer-groups.png)
+
+- **Nazwa**: np. „InPost”.
+- **Rabat** (%): rabat na **wszystkie** produkty w InPost (np. `10` = wszystko o 10% taniej niż w sklepie). Zostaw `0`, jeśli ceny ustawiasz tylko dla wybranych produktów.
+- **Metoda wyświetlania cen**, **Pokaż ceny**: bez znaczenia dla modułu — moduł zawsze liczy cenę brutto.
+
+![Nowa grupa klientów — nazwa i rabat grupy](screenshots/28-ps-group-add.png)
+
+**2. Wybierz grupę w module** — panel **Ceny w InPost** → **Grupa klientów cen w InPost** → *InPost* → **Zapisz**. Oferty od razu się przeliczają.
+
+**3. (Opcjonalnie) Ceny dla wybranych produktów** — **Katalog → Produkty** → produkt → zakładka **Ceny** → **Ceny specyficzne** → **Dodaj cenę specyficzną**:
+
+- w **Warunkach** wybierz grupę **InPost** (oraz wariant, jeśli cena dotyczy jednej kombinacji),
+- w sekcji **Wpływ na cenę** ustaw **rabat** (kwotowy lub %) albo włącz **Edytuj cenę specyficzną** → **Cena ostateczna (netto)**,
+- opcjonalnie daty od–do (promocja czasowa).
+
+> **Uwaga — netto.** **Cena ostateczna** w cenie specyficznej jest wpisywana **bez VAT**. Żeby w InPost wyszło 99,00 zł brutto przy 23% VAT, wpisz 80,49. (Cena ręczna na ofercie w module jest wpisywana **brutto**.)
+
+![Cena specyficzna produktu dla grupy InPost — cena ostateczna netto](screenshots/29-ps-specific-price.png)
+
+**4. (Opcjonalnie) Reguła dla całego katalogu** — **Katalog → Rabaty → Reguły cenowe katalogu → Dodaj nowy**: nazwa, **Grupa: InPost**, **Obniżka** (np. 10 %), opcjonalnie daty od–do. W PrestaShop 8.2 reguła obejmuje cały katalog (formularz nie ma warunków, np. kategorii) — do wybranych produktów użyj cen specyficznych.
+
+![Reguła cenowa katalogu dla grupy InPost](screenshots/30-ps-catalog-price-rule.png)
+
+**Jak liczona jest cena produktu przy wybranej grupie:**
+
+| Produkt | Ustawienie w PrestaShop | Cena w InPost |
+|---------|-------------------------|---------------|
+| A | cena specyficzna dla grupy InPost: cena ostateczna 80,49 netto | 99,00 zł brutto |
+| B | cena specyficzna dla grupy InPost: −10% | cena sklepu −10% |
+| C | nic dla grupy InPost | **zwykła cena sklepu** (z rabatem grupy, jeśli ustawiony) |
+| D | promocja dla **Wszystkich grup** | promocja obowiązuje też w InPost |
+
+Na wynik nakładana jest jeszcze **Zmiana ceny (%)** i **Zaokrąglenie** z panelu Ceny w InPost. Cena ręczna na ofercie ma pierwszeństwo przed wszystkim powyżej.
+
+### Cena oferty i masowa zmiana ceny
+
+Cena wysyłana do InPost wynika z ustawień [Ceny w InPost](#ceny-w-inpost) (cena sklepu lub grupy klientów, zmiana procentowa, zaokrąglenie). Dla pojedynczej oferty albo dla wielu ofert naraz możesz ją ustawić ręcznie. **Ceny w sklepie się nie zmieniają.**
+
+**W formularzu oferty** — pole **Cena InPost**:
+
+- **Automatyczna — ze sklepu** — cena z ustawień modułu; formularz pokazuje **Cenę w sklepie** i **Aktualną cenę w InPost**,
+- **Ręczna** — wpisujesz **Cenę ręczną (brutto)** (kwota większa od 0, np. 99,99). Jest wysyłana dokładnie taka — zmiany ceny w sklepie i ustawienia cen modułu jej nie dotyczą, dopóki nie wrócisz do ceny automatycznej.
+
+Zmiana ceny wchodzi do InPost przy najbliższej synchronizacji ofert.
+
+![Formularz oferty — cena w sklepie, cena w InPost automatyczna lub ręczna](screenshots/31-offer-price.png)
+
+**Na liście ofert** — zaznacz oferty i kliknij **Ustaw cenę**. Okno oferuje trzy operacje:
+
+| Operacja | Efekt |
+|----------|-------|
+| **Cena ręczna — taka sama dla wszystkich ofert** | Wszystkie zaznaczone oferty dostają wpisaną cenę brutto |
+| **Cena ręczna — cena sklepu każdej oferty zmieniona o procent** | Cena sklepu każdej oferty ± procent (np. `5` lub `-3,5`), zapisana jako cena ręczna |
+| **Cena automatyczna — ze sklepu z ustawieniami cen modułu** | Powrót do ceny automatycznej |
+
+Podgląd pokazuje **aktualną** i **nową cenę** każdej oferty (albo powód pominięcia, np. produkt już nie istnieje w PrestaShop); potwierdzenie zawiera liczbę ofert, a oferty istniejące w InPost są tam wysyłane w ciągu kilku minut. W kolumnie ceny oferty z ceną ręczną są oznaczone słowem „ręczna”, a gdy cena różni się od ceny sklepu, widać też „sklep: …”.
+
+![Ustaw cenę — zmiana o procent z zaokrągleniem i podgląd dla każdej oferty](screenshots/32-bulk-price-dialog.png)
 
 ### Masowa edycja atrybutów
 
@@ -638,31 +1181,6 @@ Pod tabelą jest podsumowanie: *Zmienione / bez zmian / pominięte*. Każda zmia
 
 > **Bez cofania.** Każda operacja jest zapisywana w logu PrestaShop (**Zaawansowane → Logi**: atrybut, operacja, oferty, zmienione mapowania). Wartość ręczną cofasz operacją **Przywróć z PrestaShop** albo ustawiając poprzednią wartość. Produkty w PrestaShop nigdy się nie zmieniają.
 
-### Cena oferty i masowa zmiana ceny
-
-Cena wysyłana do InPost wynika z ustawień [Ceny w InPost](#ceny-w-inpost) (cena sklepu lub grupy klientów, zmiana procentowa, zaokrąglenie). Dla pojedynczej oferty albo dla wielu ofert naraz możesz ją ustawić ręcznie. **Ceny w sklepie się nie zmieniają.**
-
-**W formularzu oferty** — pole **Cena InPost**:
-
-- **Automatyczna — ze sklepu** — cena z ustawień modułu; formularz pokazuje **Cenę w sklepie** i **Aktualną cenę w InPost**,
-- **Ręczna** — wpisujesz **Cenę ręczną (brutto)** (kwota większa od 0, np. 99,99). Jest wysyłana dokładnie taka — zmiany ceny w sklepie i ustawienia cen modułu jej nie dotyczą, dopóki nie wrócisz do ceny automatycznej.
-
-Zmiana ceny wchodzi do InPost przy najbliższej synchronizacji ofert.
-
-![Formularz oferty — cena w sklepie, cena w InPost automatyczna lub ręczna](screenshots/31-offer-price.png)
-
-**Na liście ofert** — zaznacz oferty i kliknij **Ustaw cenę**. Okno oferuje trzy operacje:
-
-| Operacja | Efekt |
-|----------|-------|
-| **Cena ręczna — taka sama dla wszystkich ofert** | Wszystkie zaznaczone oferty dostają wpisaną cenę brutto |
-| **Cena ręczna — cena sklepu każdej oferty zmieniona o procent** | Cena sklepu każdej oferty ± procent (np. `5` lub `-3,5`), zapisana jako cena ręczna |
-| **Cena automatyczna — ze sklepu z ustawieniami cen modułu** | Powrót do ceny automatycznej |
-
-Podgląd pokazuje **aktualną** i **nową cenę** każdej oferty (albo powód pominięcia, np. produkt już nie istnieje w PrestaShop); potwierdzenie zawiera liczbę ofert, a oferty istniejące w InPost są tam wysyłane w ciągu kilku minut. W kolumnie ceny oferty z ceną ręczną są oznaczone słowem „ręczna”, a gdy cena różni się od ceny sklepu, widać też „sklep: …”.
-
-![Ustaw cenę — zmiana o procent z zaokrągleniem i podgląd dla każdej oferty](screenshots/32-bulk-price-dialog.png)
-
 ### Załączniki ofert
 
 W formularzu oferty zakładka **Załączniki** (*Attachments*) pozwala dodać dokumenty pokazywane przy ofercie w InPost: instrukcje obsługi, etykiety energetyczne, certyfikaty, informacje o bezpieczeństwie i inne. Dozwolone są pliki **PDF, JPG lub PNG do 10 MB** (obrazy muszą mieć co najmniej 50×50 px i 1 kB).
@@ -689,235 +1207,31 @@ W formularzu oferty zakładka **Załączniki** (*Attachments*) pozwala dodać do
 
 ---
 
-## 5 Odbiór zamówień
-
-**InPost von Halsky → Zamówienia**
-
-![InPost von Halsky → Zamówienia — lista zamówień](screenshots/10-orders-list.png)
-
-**Jak zamówienia trafiają do sklepu:**
-
-- **Zdarzenia zamówień** (domyślnie co 15 min) — każde uruchomienie czyta wszystkie zdarzenia od poprzedniego i od razu synchronizuje zamówienia, których dotyczą. Nowe zaakceptowane zamówienie dostaje zamówienie w sklepie w ciągu jednego interwału; anulowane / odrzucone w InPost anuluje zamówienie w sklepie. Przełącznik **Twórz zamówienia z eventów** (domyślnie włączony) — po wyłączeniu zdarzenia tylko odświeżają już zaimportowane zamówienia, a nowe czekają na import.
-- **Import zamówień** (domyślnie co 10 min) — przyrostowy: czyta zamówienia zmienione w InPost od ostatniego pełnego przebiegu; raz dziennie całą historię jako zabezpieczenie; za każdym razem ponawia do 10 zamówień jeszcze bez zamówienia w sklepie. **Zakres importu**: *Ciągły* (domyślnie) albo *Stałe okno* — zawsze zamówienia zmienione w ostatnich N dniach (domyślnie 30), stare nigdy nie są importowane.
-- Przycisk **Synchronizuj zamówienia** wymusza import ręcznie (działa ok. 25 s; resztę dokończy następne kliknięcie lub cron). Import ręczny i cron nigdy nie działają jednocześnie. **Zadania w tle** pokazują postęp.
-
-![Ustawienia importu zamówień — harmonogram, limit, zakres importu](screenshots/14-orders-sync-settings.png)
-
-![Ustawienia zdarzeń zamówień — tworzenie zamówień ze zdarzeń](screenshots/15-order-events-settings.png)
-
-### Kolumny listy zamówień
-
-| Kolumna | Opis |
-|---------|------|
-| ID | Identyfikator wewnętrzny |
-| Order Reference | Numer zamówienia PrestaShop |
-| ID zamówienia InPost | Identyfikator zamówienia w InPost (odnośnik do szczegółów) |
-| Status zamówienia InPost | Status po stronie InPost |
-| Status PrestaShop | Status zamówienia w sklepie; **ikona ostrzeżenia** z opisem, gdy zamówienie nie jest w PLN, ma pozycje bez VAT, produkty nieznalezione w sklepie lub sumę różną od InPost |
-| Razem / Liczba pozycji | Wartość i liczba pozycji |
-| Klient | Kupujący |
-| Date Created / Updated | Daty |
-
-Pasek narzędzi: **Synchronizuj zamówienia**, **Zadania w tle**, **Export** (CSV). Lupa w wierszu otwiera szczegóły.
-
-![Szczegóły zamówienia — produkty, klient, dostawa, dane do faktury, płatność](screenshots/11-order-detail.png)
-
-Szczegóły zawierają: zamówione produkty, dane klienta, **dostawę** (paczkomat / kurier, punkt odbioru, adres, koszt, przewidywaną datę), **Dane do faktury** (gdy kupujący poprosił o fakturę) oraz płatność.
-
-> **Jak tworzone jest zamówienie PrestaShop.**
-> - **Produkty i warianty** — pozycja zamówienia jest dopasowywana kolejno: po ofercie modułu, po `externalId` oferty (`ps_product_{id}` lub `ps_product_{id}_{kombinacja}`), po własnym indeksie kombinacji, po indeksie produktu. Pozycja, której nie da się dopasować, trafia na produkt zastępczy, a lista takich pozycji jest zapisywana w prywatnej notatce zamówienia.
-> - **Ceny** — dokładnie z InPost (w tym **koszt dostawy InPost** w kosztach wysyłki zamówienia), więc suma zamówienia w sklepie zgadza się z InPost. Zamówienie powstaje także przy stanie 0 (jest już opłacone).
-> - **Stany** — statusy InPost są mapowane na stany zamówień PrestaShop (opłacone, wysłane, dostarczone, anulowane).
-> - Powód, dla którego zamówienie w sklepie nie powstało, jest zapisywany i widoczny w panelu statusu i zadaniach w tle.
-
-### Dane do faktury i adresy
-
-- **Adres dostawy nigdy nie jest adresem do faktury.**
-- Gdy kupujący poprosił o fakturę, zamówienie dostaje osobny adres **„InPost Invoice”** z nazwą firmy, **NIP** (z prefiksem kraju, jeśli podany) i adresem do faktury — faktura PrestaShop jest wystawiana na firmę. E-mail do faktury trafia do prywatnej notatki zamówienia.
-- Bez danych do faktury adresem do faktury jest adres klienta z InPost (adres **„InPost Customer”**).
-- Numer mieszkania z adresów InPost trafia do drugiej linii adresu.
-- Zamówienie, dla którego nie da się utworzyć adresu dostawy lub faktury, nie jest tworzone (czytelny błąd, ponowienie przy następnym przebiegu).
-
-### Płatność InPost
-
-Zamówienia z InPost są zapisywane z ukrytą metodą płatności **„InPost von Halsky”** — nigdy nie jest oferowana w koszyku sklepu i nie zależy od Twoich modułów płatności. Na zamówieniu i fakturze widać, jak kupujący zapłacił: „InPost - BLIK”, „InPost - Karta”, „InPost - Google Pay”, „InPost - Apple Pay”, „InPost - Pay by link”, „InPost - Limit zakupowy”, „InPost - Płatność odroczona”, „InPost - Za pobraniem”. Identyfikator płatności InPost jest zapisywany jako numer transakcji.
-
-![Panel Płatność InPost — status opłaconych zamówień](screenshots/16-inpost-payment.png)
-
-- **Status opłaconych zamówień** (grupa **Wysyłka i płatność**) — status nowych zamówień z InPost (domyślnie *Płatność zaakceptowana*).
-- Zamówienia **za pobraniem** dostają status *Oczekiwanie na płatność przy odbiorze* (bez zapisanej płatności).
-
-> **Wyłączanie e-maili do klienta.** InPost sam powiadamia kupującego. Aby PrestaShop nie wysyłał zdublowanych e-maili, włącz **Wstrzymuj e-maile do klientów dla zamówień InPost** (grupa **E-maile**) — patrz [Ustawienia dodatkowe](#10-ustawienia-dodatkowe).
-
----
-
-## 6 Statusy ofert — co dalej
-
-| Status | Znaczenie | Następna akcja |
-|--------|-----------|----------------|
-| **DRAFT** (Wersja robocza) | Oferta lokalna, niesynchronizowana z API | Uzupełnij pola i wyłącz „Oznacz jako roboczy” albo kliknij **Wyślij do InPost** |
-| **PENDING** (Oczekująca) | Wysłano do InPost; InPost tworzy / weryfikuje ofertę | Poczekaj — cron zdarzeń i poller poleceń zaktualizują status |
-| **PUBLISHED** (Aktywna w InPost) | Oferta widoczna dla kupujących | Aktualizuj ceny / stany w PrestaShop — cron wyśle zmiany automatycznie |
-| **REJECTED** (Odrzucona przez InPost) | Oferta odrzucona przez moderację / walidację InPost | Otwórz ofertę → sprawdź **błędy walidacji InPost** → popraw → wyślij ponownie |
-| **SOLDOUT** (Wyprzedana) | Stan magazynowy = 0 | Uzupełnij stan w PrestaShop — cron zaktualizuje ofertę |
-| **CLOSED** (Zamknięta) | Oferta zamknięta | **Otwórz ponownie ofertę**, jeśli chcesz wznowić sprzedaż |
-| **ERROR_NOT_CREATED** (Nieutworzona — błąd) | Tworzenie oferty nie powiodło się mimo ponowień | Popraw dane i wyślij ponownie (patrz Command Status) |
-
-> **Status walidacji** jest osobny od statusu oferty: na liście ofert i w formularzu widać, czy oferta jest **Poprawna** / **Niepoprawna** (lokalna walidacja przed wysłaniem — m.in. wymagane atrybuty) oraz błędy walidacji zwrócone przez InPost.
-
-### Zamknięcie i wznowienie oferty (Close / Reopen)
-
-- **Zamknij ofertę** — dla oferty **PUBLISHED** albo **SOLDOUT**. Wysyła żądanie zamknięcia do API; status zostanie zaktualizowany z API.
-- **Otwórz ponownie ofertę** — dla oferty **CLOSED**. Wznawia sprzedaż bez tworzenia nowej oferty.
-
-Oba przyciski są w formularzu oferty i wymagają, aby oferta była wcześniej wysłana do InPost. Na liście ofert te same akcje działają zbiorczo (**Zamknij zaznaczone**, **Otwórz ponownie zaznaczone**). Tylko zamkniętą ofertę można usunąć (zob. [Lista ofert i usuwanie](#lista-ofert-i-usuwanie)).
-
-### Command Status — status polecenia wysłania oferty
-
-Tworzenie oferty w InPost jest **asynchroniczne**: po wysłaniu moduł zapisuje identyfikator polecenia i pilnuje jego zakończenia:
-
-| Command Status | Znaczenie |
-|----------------|-----------|
-| **PENDING** | Polecenie wysłane — InPost jeszcze je przetwarza |
-| **SUCCESS** | InPost potwierdził utworzenie oferty — status oferty zaktualizuje się automatycznie |
-| **FAILURE** | InPost odrzucił polecenie — oferta **nie powstała**; powód jest zapisany przy ofercie |
-
-#### Automatyczne ponawianie prób
-
-Zadanie **pending_command_sync** (domyślnie co 3 min) monitoruje polecenia PENDING. Przy **FAILURE** czyści identyfikatory (oferta nie istnieje), zwiększa licznik prób i ponownie wysyła polecenie — maksymalnie **3 razy** (ustawienie **Maks. liczba ponowień tworzenia**). Błędy przejściowe (sieć/HTTP) nie zużywają prób. Oferty z trwałym błędem API (np. błędne dane) nie są wysyłane ponownie przy każdym przebiegu crona — wznowi je edycja lub ręczne wysłanie.
-
-#### Status ERROR_NOT_CREATED
-
-Po wyczerpaniu prób oferta dostaje status **ERROR_NOT_CREATED**. Zostaje w PrestaShop i wymaga interwencji:
-
-1. Sprawdź powód (pole błędu przy ofercie, panel statusu, `var/logs/inpost.log`). Najczęściej: zdjęcia niedostępne po **HTTPS**, zbyt długie wartości pól, niekompletny adres producenta.
-2. Popraw dane oferty.
-3. Wyślij ponownie (lub wyłącz „Oznacz jako roboczy” i zapisz).
-
----
-
-## 7 Status integracji i zadania w tle
-
-**InPost von Halsky → Status** — jedna strona, która mówi, czy integracja działa i co poprawić. Nie łączy się z API InPost (pokazuje dane lokalne).
-
-![Status integracji — podsumowanie, kafelki i lista „Do naprawy”](screenshots/12-status-panel.png)
-
-- **Baner** — ogólny stan (działa / wymaga uwagi / nie działa).
-- **Kafelki** — konfiguracja (organizacja), synchronizacja (ostatni przebieg crona), oferty (opublikowane / wszystkie), zamówienia (7 dni).
-- **Do naprawy** — konkretne pozycje z przyciskiem **Otwórz**, np.: niezgodna wersja modułu (uruchom aktualizację), włączone testowe podmienianie zdjęć, oferty niezgodne z walidacją InPost, zamówienia z ostrzeżeniami (waluta, VAT, nieznalezione produkty), liczba ostrzeżeń z ostatnich 24 h.
-- **Szczegóły techniczne** (rozwijane) — środowisko (wersje, rozszerzenia PHP, SSL), połączenie InPost, harmonogram zadań (ostatnie/następne uruchomienie, czas trwania, wynik), kategorie i atrybuty, oferty, zdarzenia, zamówienia, najczęstsze błędy.
-- **Pobierz raport** — eksport stanu do JSON (bez haseł i tokenów) do przekazania wsparciu.
-
-Błędy i ostrzeżenia modułu są dodatkowo zapisywane w **dzienniku błędów** (30 dni) — panel liczy je i grupuje.
-
-**Zadania w tle** (przycisk na stronie statusu i na liście zamówień) pokazują na żywo każde zadanie cron: postęp (przetworzone / wszystkie), czas, szacowany czas do końca, utworzone zamówienia, błędy i ostatni błąd, wynik ostatniego przebiegu i następne uruchomienie.
-
-![Zadania w tle — postęp i wynik zadań cron](screenshots/13-background-jobs.png)
-
-> Trwający import zamówień i zadanie zdarzeń zamówień można **zatrzymać** z tego panelu (zatrzymuje się po bieżącym zamówieniu). Zadanie przerwane w połowie jest oznaczone jako „nie odpowiada”. Dla dostępu wyłącznie przez powłokę (np. Rancher) jest skrypt `scripts/ivh-rescue.php` (status, zatrzymanie / uruchomienie importu, czyszczenie `ps_log`).
-
----
-
-## 8 Najczęstsze problemy
-
-Zacznij od panelu **[Status](#7-status-integracji-i-zadania-w-tle)** — większość problemów jest tam wymieniona z przyciskiem przejścia do miejsca, które trzeba poprawić.
-
-| Problem | Rozwiązanie |
-|---------|-------------|
-| „No valid access token” / brak połączenia | Konfiguracja → Ustawienia API → sprawdź Client ID / Secret → połącz się ponownie |
-| Brak kategorii w formularzu oferty | Poczekaj na cron kategorii (domyślnie 02:00) lub sprawdź, czy cron działa; produkt potrzebuje zmapowanej **domyślnej** kategorii |
-| Oferty / zamówienia nie pojawiają się lub nie aktualizują | Sprawdź, czy cron `inpost:cron:run` działa co minutę (Status → Synchronizacja, Zadania w tle) |
-| Oferta niepoprawna — „Wymagany atrybut … nie ma wartości” | Ustaw źródło atrybutu w Mapowaniu kategorii albo wpisz wartość w zakładce *Atrybuty InPost* |
-| Wartość atrybutu z PrestaShop nie trafia do oferty | Zakładka *Atrybuty InPost* pokazuje powód: brak wartości cechy, wartość spoza listy InPost (dopasuj w oknie źródła) albo produkt z kombinacjami w ofercie na cały produkt |
-| Oferta odrzucona (REJECTED) | Oferty → edycja → błędy walidacji InPost |
-| Oferta ERROR_NOT_CREATED | Sprawdź powód przy ofercie / `var/logs/inpost.log`; najczęściej zdjęcia po HTTP zamiast HTTPS lub za długie pola |
-| Zamówienie z InPost nie ma zamówienia w sklepie | Status / Zadania w tle pokazują powód (np. produkt niedostępny do zamówienia); import ponawia takie zamówienia |
-| Moduł zgłasza niezgodną wersję | Moduły → Menedżer modułów → **Aktualizuj** przy InPost von Halsky |
-| Zmiany konfiguracji nie działają | Wyczyść cache PrestaShop (Zaawansowane → Wydajność → Wyczyść cache) |
-| Menu InPost von Halsky niewidoczne | Sprawdź uprawnienia profilu pracownika oraz czy moduł jest zainstalowany i włączony |
-
-### Logi modułu
-
-| Log | Zawartość |
-|-----|-----------|
-| Panel **Status** (dziennik błędów, 30 dni) | Pogrupowane błędy i ostrzeżenia modułu |
-| `var/logs/inpost.log` | Szczegóły API po włączeniu **Szczegółowego logowania API** |
-| Zaawansowane → Logi (`ps_log`) | Błędy hooków i crona, usunięcia ofert istniejących w InPost, zmiany kategorii ofert, wstrzymane e-maile |
-| `var/logs/*-YYYY-MM-DD.log` | Standardowe logi aplikacji PrestaShop |
-
----
-
-## 9 Zadania cron — harmonogram
-
-Harmonogramy zadań ustawisz w konfiguracji modułu, w grupie **Synchronizacja** (każdy panel pokazuje ostatnie i następne uruchomienie). Wszystkie zadania uruchamia jedno polecenie `inpost:cron:run`, wywoływane co minutę.
-
-| Zadanie (klucz) | Domyślny harmonogram | Co robi |
-|-----------------|----------------------|---------|
-| `category_sync` | codziennie 02:00 | Pobiera drzewo kategorii i atrybutów (z opcjami słowników) z API InPost; deaktywuje kategorie osierocone |
-| `offer_event_sync` | co 20 min | Pobiera zdarzenia ofert i odświeża ich statusy oraz walidację z API |
-| `offer_sync` | co 10 min | Wysyła oferty zmienione lokalnie (ceny, stany, zdjęcia, atrybuty) do API InPost |
-| `order_sync` | co 10 min | Przyrostowy import zamówień z InPost i tworzenie ich w PrestaShop |
-| `order_event_sync` | co 15 min | Zdarzenia zamówień: nowe zamówienia, zmiany statusów, anulowania |
-| `pending_command_sync` | co 3 min | Finalizuje asynchroniczne polecenia tworzenia ofert (SUCCESS/FAILURE, ponowienia) |
-| `offer_attachment_sync` | co 3 min | Wysyła załączniki ofert z kolejki, sprawdza wgrane pliki i ponawia nieudane usunięcia |
-
-### Konfiguracja systemowego crona
-
-Dodaj do crontab systemowego (zalecane — uruchamianie co minutę):
-
-```bash
-* * * * * cd /ścieżka/do/prestashop && php bin/console inpost:cron:run >> /var/log/inpost-cron.log 2>&1
-```
-
-Alternatywnie możesz użyć modułu **CronJobs** PrestaShop — moduł obsługuje hook `actionCronJob` i uruchomi `inpost:cron:run` wewnętrznie.
-
-> **Uruchamianie ręczne / diagnostyka:**
-> - `inpost:categories:sync` — pełna synchronizacja kategorii i atrybutów
-> - `inpost:offer:sync` — pobranie statusów ofert z API
-> - `inpost:offer-events:sync` — synchronizacja zdarzeń ofert
-> - `inpost:orders:sync` — import zamówień z API
-> - `inpost:command:sync` — diagnostyka/finalizacja poleceń asynchronicznych
-> - `inpost:offer:attachments` — załączniki oferty (podgląd, `--sync`, `--add`, `--remove`)
-> - `inpost:mapping:suggest` — podpowiedzi mapowania kategorii (`-a` — atrybutów, `-s "fraza"` — wyszukiwanie)
-> - `inpost:cron:run --status` — podgląd zadań (włączone, interwał, ostatnie/następne uruchomienie), bez wykonywania
-
----
-
-## 10 Ustawienia dodatkowe
-
-### Wystawianie zbiorcze (grupa Oferty i produkty)
-
-Panel **Wystawianie zbiorcze** — **Włącz wystawianie zbiorcze z listy produktów** (domyślnie włączone) dodaje akcję „Wystaw w InPost” do listy produktów; **Rozmiar paczki** (*Batch size*, domyślnie 25) to liczba produktów / wariantów przetwarzanych w jednej partii.
-
-### Testowe podmienianie zdjęć (grupa Oferty i produkty)
-
-Wyłącznie do testów: podmienia każdy URL zdjęcia oferty na stały, publicznie dostępny adres, aby InPost mógł pobrać zdjęcia, gdy sklep nie jest publicznie osiągalny (np. za VPN). Domyślnie wyłączone; panel statusu przypomina o włączonym podmienianiu.
-
-### Wstrzymywanie e-maili do klienta (grupa E-maile)
-
-Panel **E-maile do klientów** pozwala wstrzymać wybrane e-maile PrestaShop dla zamówień z InPost (InPost sam powiadamia kupującego):
-
-- **Wstrzymuj e-maile do klientów dla zamówień InPost** — główny przełącznik (domyślnie wyłączony).
-- **Wstrzymywane typy e-maili** — potwierdzenie zamówienia, zmiana statusu, wysyłka/śledzenie, korekta, komentarz do zamówienia, produkt wirtualny (domyślnie: potwierdzenie, zmiana statusu, wysyłka, korekta).
-- **Loguj wstrzymane e-maile** — wpis w logu przy każdym wstrzymanym e-mailu (domyślnie włączone).
-
----
-
-## Karty przewozowe — Kompatybilność z modułem ShipX
-
-Ustawienia z grupy **Wysyłka i płatność** łączą zamówienia z InPost von Halsky z modułem przewozowym **InPost ShipX** (`inpostshipping`), który odpowiada za generowanie przesyłek i etykiet InPost.
-
-**Panel „Integracja z InPost ShipX”**
-- **Włącz integrację z ShipX** — dla przyjętych zamówień z InPost moduł tworzy w ShipX **rekordy wysyłki** i przygotowuje dane potrzebne do utworzenia przesyłki: **e-mail, adres i numer telefonu** odbiorcy (dla paczkomatu również identyfikator punktu odbioru).
-- **Automatycznie twórz przesyłkę po przyjęciu zamówienia** — gdy włączone, proces przebiega **w pełni automatycznie**: moduł od razu tworzy przesyłkę ShipX wraz z etykietą. Gdy wyłączone (ale integracja włączona) — tworzy jedynie **rekord roboczy** przesyłki, który dokańczasz ręcznie w module ShipX.
-- **Domyślny rozmiar paczki** — szablon ShipX (*Small = Gabaryt A*, *Medium = B*, *Large = C*, *X-Large*) dla przesyłek z zamówień. Domyślnie *Small*.
-
-> Przy automatycznym tworzeniu moduł korzysta z **domyślnego nadawcy oraz metody nadania (paczkomat / kurier / punkt)** skonfigurowanych w module **ShipX**.
-
-**Panel „Mapowanie wysyłki (InPost von Halsky → ShipX)”** — na którego przewoźnika ShipX kierować przesyłki:
-- **Dostawa do Paczkomatu → przewoźnik**,
-- **Dostawa kurierem → przewoźnik**.
-
-> Metodę płatności zamówień z InPost opisuje panel [Płatność InPost](#płatność-inpost) (dawne ustawienie „Payment mapping” zostało usunięte w 1.1.37).
-
-> **Wymagany moduł ShipX.** Integracja działa, gdy w sklepie zainstalowany jest moduł **InPost ShipX (`inpostshipping`)** i skonfigurowani są jego przewoźnicy. Integracja jest zweryfikowana z modułem **`inpostshipping` w wersji 2.16.2**. Konfigurację samego ShipX opisuje dokumentacja InPost: **[Dokumentacja InPost — PrestaShop](https://dokumentacja-inpost.atlassian.net/wiki/spaces/PL/pages/61669420/PrestaShop+1.7)**.
+## Słowniczek
+
+| Pojęcie | Znaczenie |
+|---------|-----------|
+| **Merchant Portal** | Panel InPost dla sprzedawców; tworzysz w nim aplikację i dane dostępowe dla modułu |
+| **Aplikacja (API)** | Wpis w Merchant Portalu, przez który moduł łączy się z InPost; ma Client ID, Client Secret, Redirect URI i scope'y |
+| **Client ID / Client Secret** | Login i hasło aplikacji do API InPost. Secret jest poufny jak hasło |
+| **OAuth2** | Standard bezpiecznego logowania: moduł przekierowuje do InPost, logujesz się tam i zatwierdzasz dostęp, a moduł dostaje token (bez poznawania Twojego hasła) |
+| **Token** | Przepustka do API wydana po połączeniu OAuth2; moduł odświeża ją automatycznie |
+| **Redirect URI** | Adres w Twoim sklepie, na który InPost wraca po zalogowaniu; musi być identyczny w module i w portalu |
+| **Scope** | Zakres uprawnień aplikacji, np. `api:offers:write` = prawo do tworzenia i zmiany ofert |
+| **Staging / produkcja** | Środowisko testowe InPost / środowisko prawdziwej sprzedaży. Dane z Merchant Portalu są produkcyjne |
+| **Organizacja** | Konto sprzedawcy w InPost, w ramach którego wystawiasz oferty |
+| **Cron** | Harmonogram zadań serwera — automatycznie uruchamia polecenie, np. co minutę |
+| **CLI / komenda** | Polecenie wpisywane na serwerze (np. `php bin/console …`) — robi to IT |
+| **Composer** | Narzędzie instalujące biblioteki PHP; potrzebne tylko przy instalacji ręcznej (IT) |
+| **FTP / SFTP** | Sposób wgrywania plików na serwer (IT) |
+| **SKU (indeks)** | Twój wewnętrzny kod produktu |
+| **EAN** | Kod kreskowy produktu (8, 12 lub 13 cyfr) |
+| **MPN (kod producenta)** | Numer katalogowy nadany przez producenta |
+| **GPSR** | Unijne rozporządzenie o ogólnym bezpieczeństwie produktów — wymaga m.in. danych producenta i informacji o bezpieczeństwie |
+| **Kategoria końcowa (liść)** | Najniższy poziom drzewa kategorii InPost; tylko do niej można przypisać ofertę |
+| **Cecha (Feature)** | Stały parametr produktu w PrestaShop, np. materiał, wiek dziecka |
+| **Atrybut / kombinacja** | Wariant produktu w PrestaShop, np. rozmiar M, kolor czerwony |
+| **Atrybut InPost** | Parametr wymagany lub opcjonalny w kategorii InPost (np. „Kolor”); jego wartość moduł bierze z cechy, kombinacji lub pola produktu |
+| **Szkic (DRAFT)** | Oferta zapisana tylko w module, jeszcze niewysłana do InPost |
+| **Moderacja / weryfikacja** | Sprawdzenie oferty przez InPost po wysłaniu (status PENDING) przed publikacją |
+| **ShipX** | Moduł InPost do tworzenia przesyłek i etykiet w PrestaShop |

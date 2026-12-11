@@ -5,6 +5,17 @@ All notable changes to the InPost von Halsky module will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-11
+
+### Changed
+- User guide (`docs/quick-start.md`, `docs/quick-start.en.md`) restructured for onboarding: a 10-step quick start with "who does it" (you / IT) and a success checkpoint after every step, the detailed documentation in setup order, advanced features in a separate part, and a glossary.
+- User guide: new Merchant Portal section with the Redirect URI, the five OAuth2 scopes the module requests and how to handle the Client Secret.
+- User guide: production API addresses are set before connecting with OAuth2; prerequisites now list the account, server, product and ShipX requirements.
+- User guide: first category download (a console command or a temporary schedule change), a ready-made cron request for the hosting, Redirect URI pitfalls and how to contact support.
+
+### Fixed
+- User guide: category sync is described as "once a day" (job schedules count from the previous run, not a fixed hour), and the PrestaShop CronJobs module is described correctly (it needs its own trigger and the module's task must be enabled there).
+
 ## [1.0.0] - 2026-11-09
 
 First public release.

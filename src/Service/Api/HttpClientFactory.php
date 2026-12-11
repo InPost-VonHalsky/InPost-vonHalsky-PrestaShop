@@ -56,7 +56,7 @@ class HttpClientFactory
      */
     private function getUserAgent(): string
     {
-        $userAgent = 'PrestaShop-InPost-Module/1.0.0';
+        $userAgent = 'PrestaShop-InPost-Module/1.0.1';
         
         if ($this->config->isTestModeEnabled()) {
             $userAgent .= ' (test-mode)';

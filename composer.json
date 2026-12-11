@@ -2,7 +2,7 @@
     "name": "inpost-vonhalsky/module-prestashop",
     "description": "InPost von Halsky marketplace integration module for PrestaShop 8",
     "type": "prestashop-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": [
         "AFL-3.0"
     ],
