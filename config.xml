@@ -2,7 +2,7 @@
 <module>
     <name>inpostvonhalsky</name>
     <displayName><![CDATA[InPost von Halsky]]></displayName>
-    <version><![CDATA[1.0.0]]></version>
+    <version><![CDATA[1.0.1]]></version>
     <description><![CDATA[Integration module for InPost von Halsky platform.]]></description>
     <author><![CDATA[InPost]]></author>
     <tab><![CDATA[shipping_logistics]]></tab>

@@ -74,7 +74,7 @@ abstract class ApiServiceAbstract
         $config->setAccessToken($accessToken);
 
         // Set custom user agent to identify our integration
-        $userAgent = 'PrestaShop-InPost-Module/1.0.0';
+        $userAgent = 'PrestaShop-InPost-Module/1.0.1';
         if ($this->configHelper->isTestModeEnabled()) {
             $userAgent .= ' (test-mode)';
         }
