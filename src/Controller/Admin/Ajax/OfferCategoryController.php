@@ -10,7 +10,7 @@ use Inpost\VonHalsky\Repository\CategoryMappingRepository;
 use Inpost\VonHalsky\Repository\OfferRepository;
 use Inpost\VonHalsky\Service\Offer\OfferCategoryChangeService;
 use Inpost\VonHalsky\Service\Util\InpostLoggerService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
+use Inpost\VonHalsky\Controller\Admin\AbstractInpostAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Request;
  *          lost and to fill, other variants, shop category link. Saves nothing;
  *          the change itself is made in the offer form.
  */
-class OfferCategoryController extends FrameworkBundleAdminController
+class OfferCategoryController extends AbstractInpostAdminController
 {
     private const DOMAIN = 'Modules.Inpostvonhalsky.Admin';
 

@@ -6,7 +6,6 @@ namespace Inpost\VonHalsky\Controller\Admin;
 
 use Configuration;
 use Inpost\VonHalsky\Service\Util\ConfigurationService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,7 +19,7 @@ use Inpost\VonHalsky\Helper\RequestIds;
  * wizardAction: renders the wizard; the ids move into the DOM and the session key
  *   is consumed immediately to prevent double-submit.
  */
-class BulkOfferController extends FrameworkBundleAdminController
+class BulkOfferController extends AbstractInpostAdminController
 {
     private const SESSION_KEY = 'inpostvonhalsky_bulk_product_ids';
     private const MAX_IDS = 1000;
@@ -32,9 +31,9 @@ class BulkOfferController extends FrameworkBundleAdminController
             return $this->redirectToRoute('admin_product_catalog');
         }
 
-        $ids = $request->request->get('product_bulk');
+        $ids = RequestIds::rawParam($request->request, 'product_bulk');
         if (!is_array($ids)) {
-            $ids = $request->request->get('id_product', []);
+            $ids = RequestIds::rawParam($request->request, 'id_product', []);
         }
         $ids = RequestIds::positiveUnique($ids);
 

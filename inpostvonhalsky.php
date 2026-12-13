@@ -1,6 +1,6 @@
 <?php
 /**
- * InPost von Halsky Module for PrestaShop 8
+ * InPost von Halsky Module for PrestaShop 8 and 9
  *
  * @author    SII Poland
  * @copyright 2025 SII Poland
@@ -32,12 +32,12 @@ class Inpostvonhalsky extends PaymentModule
     {
         $this->name = 'inpostvonhalsky';
         $this->tab = 'shipping_logistics';
-        $this->version = '1.0.1';
+        $this->version = '1.1.0';
         $this->author = 'InPost';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = [
             'min' => '8.0.0',
-            'max' => '8.99.99'
+            'max' => '9.99.99'
         ];
         $this->bootstrap = true;
 
@@ -51,7 +51,7 @@ class Inpostvonhalsky extends PaymentModule
     /**
      * Get module local path for service configuration
      *
-     * Required by PrestaShop 8 to load config/services.yml
+     * Required by PrestaShop 8+ to load config/services.yml
      *
      * @return string Module directory path
      */

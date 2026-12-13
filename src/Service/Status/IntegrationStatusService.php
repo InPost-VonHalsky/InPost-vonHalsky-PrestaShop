@@ -45,8 +45,8 @@ class IntegrationStatusService
     /** Minimum PHP version required by the module (composer.json) */
     public const PHP_MIN_VERSION = '8.1.0';
 
-    /** PHP branches the module is tested on (PrestaShop 8.x supports PHP up to 8.1) */
-    public const PHP_TESTED_BRANCHES = ['8.1'];
+    /** PHP branches the module is tested on (PrestaShop 8.x: PHP 8.1; PrestaShop 9.x: PHP 8.1 - 8.5) */
+    public const PHP_TESTED_BRANCHES = ['8.1', '8.2', '8.3', '8.4', '8.5'];
 
     /** PHP extensions used by the module and the InPost SDK */
     private const REQUIRED_EXTENSIONS = ['curl', 'json', 'mbstring', 'openssl', 'pdo_mysql'];
@@ -217,7 +217,7 @@ class IntegrationStatusService
         // PrestaShop version vs module compliancy
         $compliancy = $module ? (array) $module->ps_versions_compliancy : [];
         $min = $compliancy['min'] ?? '8.0.0';
-        $max = $compliancy['max'] ?? '8.99.99';
+        $max = $compliancy['max'] ?? '9.99.99';
         $psOk = version_compare(_PS_VERSION_, $min, '>=') && version_compare(_PS_VERSION_, $max, '<=');
         $checks[] = $this->check(
             'PrestaShop version',

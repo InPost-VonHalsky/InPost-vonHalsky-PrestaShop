@@ -16,12 +16,11 @@ declare(strict_types=1);
 namespace Inpost\VonHalsky\Controller\Admin;
 
 use Inpost\VonHalsky\Service\Status\JobMonitor;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class JobsController extends FrameworkBundleAdminController
+class JobsController extends AbstractInpostAdminController
 {
     private JobMonitor $jobMonitor;
 

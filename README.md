@@ -2,7 +2,7 @@
 
 Integration of a PrestaShop shop with the InPost von Halsky marketplace: products are listed as InPost offers and InPost orders are created in PrestaShop.
 
-PrestaShop 8.x · PHP 8.1+ · User guide: [English](docs/quick-start.en.md) / [Polski](docs/quick-start.md) · Changes: [CHANGELOG.md](CHANGELOG.md)
+PrestaShop 8.x / 9.x · PHP 8.1+ · User guide: [English](docs/quick-start.en.md) / [Polski](docs/quick-start.md) · Changes: [CHANGELOG.md](CHANGELOG.md)
 
 ## Features
 
@@ -21,7 +21,7 @@ PrestaShop 8.x · PHP 8.1+ · User guide: [English](docs/quick-start.en.md) / [P
 
 ## Requirements
 
-- **PrestaShop** 8.0.0 – 8.x
+- **PrestaShop** 8.0.0 – 9.x (tested on 9.2.1)
 - **PHP** 8.1 or later, with `curl`, `json` and `mbstring`
 - **MySQL** 5.7+ or **MariaDB** 10.3+
 - A system cron (or the PrestaShop CronJobs module)

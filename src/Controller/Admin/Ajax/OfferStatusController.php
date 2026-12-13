@@ -6,7 +6,7 @@ namespace Inpost\VonHalsky\Controller\Admin\Ajax;
 
 use Inpost\VonHalsky\Service\Offer\OfferService;
 use Inpost\VonHalsky\Service\Util\InpostLoggerService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
+use Inpost\VonHalsky\Controller\Admin\AbstractInpostAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * Handles AJAX requests for close/reopen offer actions
  */
-class OfferStatusController extends FrameworkBundleAdminController
+class OfferStatusController extends AbstractInpostAdminController
 {
     private OfferService $offerService;
     private InpostLoggerService $logger;

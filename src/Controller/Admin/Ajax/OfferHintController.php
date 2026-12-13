@@ -14,7 +14,7 @@ use Inpost\VonHalsky\Service\Offer\HintAttributeMapper;
 use Inpost\VonHalsky\Service\Offer\ProductHintService;
 use Inpost\VonHalsky\Service\Util\ConfigurationService;
 use Inpost\VonHalsky\Service\Util\InpostLoggerService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
+use Inpost\VonHalsky\Controller\Admin\AbstractInpostAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -26,7 +26,7 @@ use Symfony\Component\HttpFoundation\Request;
  *         attributes. Never trusts client-supplied field values, keeps the offer
  *         DRAFT, and sends nothing to InPost.
  */
-class OfferHintController extends FrameworkBundleAdminController
+class OfferHintController extends AbstractInpostAdminController
 {
     private ProductHintService $productHintService;
     private HintAttributeMapper $hintAttributeMapper;

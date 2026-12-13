@@ -14,7 +14,6 @@ use Inpost\VonHalsky\Service\Mapping\CategoryMappingService;
 use Inpost\VonHalsky\Service\Mapping\Suggest\CategoryAssistantService;
 use Inpost\VonHalsky\Service\Mapping\Suggest\CategorySuggester;
 use Inpost\VonHalsky\Service\Util\LoggerService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -31,7 +30,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  *
  * @package Inpost\VonHalsky\Controller\Admin
  */
-class CategoryMappingController extends FrameworkBundleAdminController
+class CategoryMappingController extends AbstractInpostAdminController
 {
     private CategoryLinkRepository $linkRepository;
     private CategoryMappingRepository $mappingRepository;

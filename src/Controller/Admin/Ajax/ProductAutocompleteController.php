@@ -7,7 +7,7 @@ namespace Inpost\VonHalsky\Controller\Admin\Ajax;
 use Inpost\VonHalsky\Helper\Config;
 use Inpost\VonHalsky\Service\Offer\ProductCombinationService;
 use Inpost\VonHalsky\Service\Util\LoggerService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
+use Inpost\VonHalsky\Controller\Admin\AbstractInpostAdminController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  *
  * @package Inpost\VonHalsky\Controller\Admin\Ajax
  */
-class ProductAutocompleteController extends FrameworkBundleAdminController
+class ProductAutocompleteController extends AbstractInpostAdminController
 {
     private LoggerService $logger;
     private Config $config;

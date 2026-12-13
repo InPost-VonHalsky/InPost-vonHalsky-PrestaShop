@@ -69,7 +69,7 @@ class CategoryMappingService
      * @return bool Success status
      * @throws \Exception
      */
-    public function mapCategory(int $psCategoryId, string $inpostCategoryId, int $shopId = null): bool
+    public function mapCategory(int $psCategoryId, string $inpostCategoryId, ?int $shopId = null): bool
     {
         $this->logger->info("Mapping PrestaShop category to InPost", [
             'ps_category_id' => $psCategoryId,
@@ -235,7 +235,7 @@ class CategoryMappingService
      * @param int|null $shopId Shop ID
      * @return array|null Mapping details or null
      */
-    public function getCategoryMapping(int $psCategoryId, int $shopId = null): ?array
+    public function getCategoryMapping(int $psCategoryId, ?int $shopId = null): ?array
     {
         $query = new DbQuery();
         $query->select('cm.*, cl.link_id, cl.shop_id as mapped_shop_id')
@@ -283,7 +283,7 @@ class CategoryMappingService
      * @param int|null $shopId Filter by shop ID (null for all shops)
      * @return array Array of mappings
      */
-    public function getAllMappings(int $shopId = null): array
+    public function getAllMappings(?int $shopId = null): array
     {
         $langId = (int) $this->config->getDefaultLanguageId();
         $shopForLang = (int) ($shopId ?? $this->config->getDefaultShopId());
@@ -318,7 +318,7 @@ class CategoryMappingService
      * @param int|null $shopId Shop ID (null to remove all mappings for this category)
      * @return bool Success status
      */
-    public function removeMapping(int $psCategoryId, int $shopId = null): bool
+    public function removeMapping(int $psCategoryId, ?int $shopId = null): bool
     {
         $this->logger->info("Removing category mapping", [
             'ps_category_id' => $psCategoryId,
@@ -560,7 +560,7 @@ class CategoryMappingService
      * @param int|null $shopId Shop ID
      * @return array|null Link data or null
      */
-    private function getCategoryLink(int $psCategoryId, int $shopId = null): ?array
+    private function getCategoryLink(int $psCategoryId, ?int $shopId = null): ?array
     {
         $query = new DbQuery();
         $query->select('*')

@@ -2,7 +2,7 @@
 
 > 🇵🇱 Wersja polska: [quick-start.md](./quick-start.md)
 
-`inpostvonhalsky` · PrestaShop 8.x · PHP 8.1 · v 1.0.1
+`inpostvonhalsky` · PrestaShop 8.x / 9.x · PHP 8.1+ · v 1.1.0
 
 > **How to use this guide.** The guide has three parts:
 >
@@ -90,7 +90,7 @@ Check these before you start — gaps in this list are the most common cause of 
 
 **Shop server (IT)**
 
-- PrestaShop 8.x, PHP 8.1.
+- PrestaShop 8.x (PHP 8.1) or PrestaShop 9.x (PHP 8.1 – 8.4).
 - The shop publicly reachable over **HTTPS** (InPost downloads offer images over HTTPS only).
 - The ability to run a **system cron** every minute ([Cron](#cron--automatic-synchronisation)).
 

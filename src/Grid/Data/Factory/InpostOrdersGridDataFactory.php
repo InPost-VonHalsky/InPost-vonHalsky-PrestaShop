@@ -23,8 +23,9 @@ use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
 use PrestaShop\PrestaShop\Core\Grid\Query\QueryParserInterface;
 use PrestaShop\PrestaShop\Core\Grid\Record\RecordCollection;
 use Inpost\VonHalsky\Service\Status\OrderWarnings;
-use Tools;
+use Context;
 use Currency;
+use Tools;
 use Configuration;
 
 /**
@@ -89,7 +90,7 @@ class InpostOrdersGridDataFactory implements GridDataFactoryInterface
                 $idCurrency = isset($record['id_currency']) && (int) $record['id_currency'] > 0
                     ? (int) $record['id_currency']
                     : $defaultCurrencyId;
-                $record['total'] = Tools::displayPrice($totalAmount, $idCurrency);
+                $record['total'] = $this->formatPrice($totalAmount, $idCurrency);
             }
 
             // Format total_items_count as integer
@@ -135,6 +136,22 @@ class InpostOrdersGridDataFactory implements GridDataFactoryInterface
             $data->getRecordsTotal(),
             $data->getQuery()
         );
+    }
+
+    /**
+     * Format an amount in the given currency with the back-office locale.
+     * Tools::displayPrice() was removed in PrestaShop 9. Tools::getContextLocale()
+     * (PrestaShop 1.7.6+) also covers Symfony pages, where PrestaShop 8 leaves the
+     * context locale unset, so this works on 8.x and 9.x.
+     */
+    private function formatPrice(float $amount, int $idCurrency): string
+    {
+        $currency = new Currency($idCurrency);
+        if (!$currency->iso_code) {
+            return number_format($amount, 2, '.', ' ');
+        }
+
+        return Tools::getContextLocale(Context::getContext())->formatPrice($amount, $currency->iso_code);
     }
 
     /**

@@ -16,11 +16,10 @@ declare(strict_types=1);
 namespace Inpost\VonHalsky\Controller\Admin;
 
 use Inpost\VonHalsky\Service\Status\IntegrationStatusService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
-class StatusController extends FrameworkBundleAdminController
+class StatusController extends AbstractInpostAdminController
 {
     private IntegrationStatusService $statusService;
 

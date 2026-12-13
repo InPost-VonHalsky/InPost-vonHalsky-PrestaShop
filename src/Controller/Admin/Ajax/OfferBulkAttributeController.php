@@ -7,7 +7,7 @@ namespace Inpost\VonHalsky\Controller\Admin\Ajax;
 use Inpost\VonHalsky\Helper\RequestIds;
 use Inpost\VonHalsky\Service\Offer\BulkAttributeEditService;
 use Inpost\VonHalsky\Service\Util\InpostLoggerService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
+use Inpost\VonHalsky\Controller\Admin\AbstractInpostAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Request;
  * All take POST offer_ids[]; preview and apply also
  * changes[i][key|operation|source] and changes[i][values][].
  */
-class OfferBulkAttributeController extends FrameworkBundleAdminController
+class OfferBulkAttributeController extends AbstractInpostAdminController
 {
     private const DOMAIN = 'Modules.Inpostvonhalsky.Admin';
     public const CSRF_ID = 'inpost_offers_bulk_attributes';
@@ -87,7 +87,7 @@ class OfferBulkAttributeController extends FrameworkBundleAdminController
      */
     private function handle(Request $request, callable $work): JsonResponse
     {
-        $offerIds = RequestIds::positiveUnique($request->request->get('offer_ids', []));
+        $offerIds = RequestIds::positiveUnique(RequestIds::rawParam($request->request, 'offer_ids', []));
         if (empty($offerIds)) {
             return $this->json(['success' => false, 'error' => $this->trans('No offers selected.', self::DOMAIN)], 422);
         }
@@ -115,7 +115,7 @@ class OfferBulkAttributeController extends FrameworkBundleAdminController
      */
     private function changes(Request $request): array
     {
-        $changes = $request->request->get('changes', []);
+        $changes = RequestIds::rawParam($request->request, 'changes', []);
 
         return is_array($changes) ? array_values(array_filter($changes, 'is_array')) : [];
     }

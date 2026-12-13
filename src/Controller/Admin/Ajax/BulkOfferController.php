@@ -13,7 +13,7 @@ use Inpost\VonHalsky\Service\Offer\OfferService;
 use Inpost\VonHalsky\Service\Offer\ProductPreValidationService;
 use Inpost\VonHalsky\Service\Util\ConfigurationService;
 use Inpost\VonHalsky\Service\Util\InpostLoggerService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
+use Inpost\VonHalsky\Controller\Admin\AbstractInpostAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Inpost\VonHalsky\Helper\RequestIds;
@@ -21,7 +21,7 @@ use Inpost\VonHalsky\Helper\RequestIds;
 /**
  * Bulk offer AJAX endpoints (GOKINT-930): chunked validate / create / publish.
  */
-class BulkOfferController extends FrameworkBundleAdminController
+class BulkOfferController extends AbstractInpostAdminController
 {
     private ProductPreValidationService $preValidation;
     private BulkOfferCreationService $bulkCreation;
@@ -56,7 +56,7 @@ class BulkOfferController extends FrameworkBundleAdminController
      */
     private function intIds(Request $request, string $key): array
     {
-        return RequestIds::positiveUnique($request->request->get($key, []));
+        return RequestIds::positiveUnique(RequestIds::rawParam($request->request, $key, []));
     }
 
     /**
@@ -65,7 +65,7 @@ class BulkOfferController extends FrameworkBundleAdminController
     private function items(Request $request): array
     {
         $items = [];
-        $raw = $request->request->get('items', []);
+        $raw = RequestIds::rawParam($request->request, 'items', []);
         foreach (is_array($raw) ? $raw : [] as $item) {
             if (preg_match('/^(\d+):(\d+)$/', (string) $item, $m) && (int) $m[1] > 0) {
                 $items[] = [(int) $m[1], (int) $m[2]];

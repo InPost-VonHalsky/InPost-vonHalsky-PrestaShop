@@ -544,6 +544,27 @@ services:
     tags:
       - { name: 'console.command' }
 
+  # Services the Symfony AbstractController helpers (render, isCsrfTokenValid,
+  # createForm, redirectToRoute, addFlash...) read from the controller container.
+  # Used as that container on PrestaShop 9 / Symfony 6, where the global container
+  # no longer exposes private services. See AbstractInpostAdminController.
+  inpost.admin_controller_locator:
+    class: Symfony\Component\DependencyInjection\ServiceLocator
+    public: false
+    arguments:
+      -
+        router: '@router'
+        request_stack: '@request_stack'
+        http_kernel: '@http_kernel'
+        twig: '@twig'
+        form.factory: '@form.factory'
+        parameter_bag: '@parameter_bag'
+        translator: '@translator'
+        security.authorization_checker: '@security.authorization_checker'
+        security.token_storage: '@security.token_storage'
+        security.csrf.token_manager: '@security.csrf.token_manager'
+    tags: ['container.service_locator']
+
   # Phase 4: Admin Controllers
   Inpost\VonHalsky\Controller\Admin\OfferController:
     arguments:
@@ -570,6 +591,7 @@ services:
       - '@Inpost\VonHalsky\Service\Offer\OfferPriceResolver'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -585,6 +607,7 @@ services:
       - '@Inpost\VonHalsky\Service\Mapping\Suggest\CategoryAssistantService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -598,6 +621,7 @@ services:
       - '@Inpost\VonHalsky\Service\Mapping\Suggest\AttributeAssistantService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -605,6 +629,7 @@ services:
   Inpost\VonHalsky\Controller\Admin\InpostOrdersController:
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -616,6 +641,7 @@ services:
       - '@Inpost\VonHalsky\Service\Offer\ProductCombinationService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -626,6 +652,7 @@ services:
       - '@Inpost\VonHalsky\Service\Util\InpostLoggerService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -635,6 +662,7 @@ services:
       - '@Inpost\VonHalsky\Service\Util\InpostLoggerService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -651,6 +679,7 @@ services:
       - '@Inpost\VonHalsky\Service\Util\InpostLoggerService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -663,6 +692,7 @@ services:
       - '@Inpost\VonHalsky\Service\Util\InpostLoggerService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -672,6 +702,7 @@ services:
       - '@Inpost\VonHalsky\Service\Util\InpostLoggerService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -681,6 +712,7 @@ services:
       - '@Inpost\VonHalsky\Service\Util\InpostLoggerService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -690,6 +722,7 @@ services:
       - '@Inpost\VonHalsky\Service\Util\InpostLoggerService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -697,6 +730,7 @@ services:
   Inpost\VonHalsky\Controller\Admin\BulkOfferController:
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -710,6 +744,7 @@ services:
       - '@Inpost\VonHalsky\Service\Util\InpostLoggerService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -823,6 +858,7 @@ services:
       - '@Inpost\VonHalsky\Service\Status\IntegrationStatusService'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }
 
@@ -847,5 +883,6 @@ services:
       - '@Inpost\VonHalsky\Service\Status\JobMonitor'
     calls:
       - [setContainer, ['@service_container']]
+      - [setControllerLocator, ['@inpost.admin_controller_locator']]
     tags:
       - { name: 'controller.service_arguments' }

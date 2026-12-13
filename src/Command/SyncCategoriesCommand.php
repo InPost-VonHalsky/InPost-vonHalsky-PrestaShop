@@ -20,11 +20,13 @@ use Inpost\VonHalsky\Service\Mapping\AttributeMappingService;
 use Inpost\VonHalsky\Service\Util\ConfigurationService;
 use Inpost\VonHalsky\Service\Util\LoggerService;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+#[AsCommand(name: 'inpost:categories:sync')]
 class SyncCategoriesCommand extends Command
 {
     protected static $defaultName = 'inpost:categories:sync';

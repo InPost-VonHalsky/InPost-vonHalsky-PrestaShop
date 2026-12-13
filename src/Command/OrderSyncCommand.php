@@ -18,11 +18,13 @@ use Inpost\VonHalsky\Service\Cron\CronManager;
 use Inpost\VonHalsky\Service\Sync\OrderSyncService;
 use Inpost\VonHalsky\Service\Util\LoggerService;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+#[AsCommand(name: 'inpost:orders:sync')]
 class OrderSyncCommand extends Command
 {
     protected static $defaultName = 'inpost:orders:sync';

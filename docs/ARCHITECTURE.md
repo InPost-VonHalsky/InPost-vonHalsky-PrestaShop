@@ -43,14 +43,15 @@ The InPost von Halsky module is built using **modern Symfony-based architecture*
 ## 🛠️ **Technology Stack**
 
 ### **Core Framework**
-- **PrestaShop**: 8.0.0 to 8.99.99 (8.x)
+- **PrestaShop**: 8.0.0 to 9.99.99 (8.x and 9.x)
 - **Symfony Components** (version depends on PrestaShop version):
   - `symfony/service-contracts` - Service container interfaces
-  - `symfony/console` - CLI commands (PS 8.x only)
+  - `symfony/console` - CLI commands
   - `symfony/dependency-injection` - Service container
-  - `symfony/routing` - URL routing (PS 8.x)
-  - `symfony/form` - Form building (PS 8.x)
-  - `symfony/validator` - Data validation (PS 8.x)
+  - `symfony/routing` - URL routing
+  - `symfony/form` - Form building
+  - `symfony/validator` - Data validation
+  - Symfony 4.4 on PrestaShop 8.x, Symfony 6.4 on PrestaShop 9.x
 
 ### **HTTP Client & Authentication**
 - **Guzzle HTTP Client**: `guzzlehttp/guzzle` ^7.0
@@ -63,7 +64,7 @@ The InPost von Halsky module is built using **modern Symfony-based architecture*
 - **Schema Management**: Doctrine annotations + SQL migrations (`install/install.sql`)
 
 ### **Frontend**
-- **Templating**: Twig (PS 8.x)
+- **Templating**: Twig 3
 - **JavaScript**: Vanilla JS + AJAX
 - **CSS**: PrestaShop admin theme
 - **UI Components**: PrestaShop HelperTreeCategories, custom autocomplete
@@ -358,7 +359,7 @@ class Inpostvonhalsky extends Module
         $this->need_instance = 0;
         $this->ps_versions_compliancy = [
             'min' => '8.0.0',
-            'max' => '8.99.99'
+            'max' => '9.99.99'
         ];
         $this->bootstrap = true;
 
@@ -1887,20 +1888,14 @@ public function syncOffers(int $batchSize = 100): void
 4. **AJAX cron endpoints** - Platform-agnostic scheduled tasks
 5. **Guzzle HTTP client** - Stable, well-supported library
 
-### **Future PrestaShop 9 Considerations**
+### **PrestaShop 9 Compatibility**
 
-**Note**: PrestaShop 9 compatibility has not been validated. The module currently supports:
-- **PrestaShop 8.x** (PHP 8.1)
-
-For PS 9 migration, consider:
-- PHP version requirements (PS 9 may require PHP 8.2+)
-- Symfony component versions
-- HTTP client library (may need to switch back to Symfony HttpClient if Guzzle is removed)
-- Console command availability
-
-**Recommendation**: Test thoroughly when PS 9 becomes available and update dependencies as needed.
-
----
+One code base supports PrestaShop 8.x (Symfony 4.4, Doctrine DBAL 2) and PrestaShop 9.x (Symfony 6.4, Doctrine DBAL 3, PHP 8.1 - 8.4). Rules that keep it that way:
+- Never call `Tools::displayPrice()` / `Tools::displayNumber()` (removed in PS 9); format prices with `Context::getContext()->getCurrentLocale()->formatPrice()`.
+- Read array request parameters (`offer_ids[]`, `items[]`, ...) with `RequestIds::rawParam()`, not `$request->request->get()`: Symfony 6 throws `BadRequestException` when `InputBag::get()` meets an array, and Symfony 4.4 has no `InputBag::all($key)`.
+- Admin controllers extend `AbstractInpostAdminController` (a `FrameworkBundleAdminController`) and are registered as services with two calls: `setContainer(@service_container)` (PS 8 reads everything from the global container) and `setControllerLocator(@inpost.admin_controller_locator)`, which on Symfony 6 makes a locator with `twig`, `router`, `form.factory`, `security.csrf.token_manager`... the controller container. Without it `render()`, `createForm()` and `isCsrfTokenValid()` fail on PS 9. `FrameworkBundleAdminController` is deprecated in PS 9 (removal planned for PS 10), so new controllers should take their dependencies through the constructor instead of `$this->get()`.
+- Console commands carry both `#[AsCommand(name: ...)]` (Symfony 6) and `protected static $defaultName` (Symfony 4.4).
+- Guzzle is no longer shipped by PrestaShop 9; the module keeps its own copy in `vendor/` (required by `league/oauth2-client`).
 
 ## 🔌 **Integration Points**
 

@@ -2,7 +2,7 @@
 
 > 🇬🇧 English version: [quick-start.en.md](./quick-start.en.md)
 
-`inpostvonhalsky` · PrestaShop 8.x · PHP 8.1 · v 1.0.1
+`inpostvonhalsky` · PrestaShop 8.x / 9.x · PHP 8.1+ · v 1.1.0
 
 > **Jak korzystać z tej instrukcji.** Instrukcja ma trzy części:
 >
@@ -90,7 +90,7 @@ Sprawdź przed rozpoczęciem — braki z tej listy są najczęstszą przyczyną 
 
 **Serwer sklepu (IT)**
 
-- PrestaShop 8.x, PHP 8.1.
+- PrestaShop 8.x (PHP 8.1) lub PrestaShop 9.x (PHP 8.1 – 8.4).
 - Sklep dostępny publicznie pod adresem **HTTPS** (InPost pobiera zdjęcia ofert tylko po HTTPS).
 - Możliwość uruchomienia **systemowego crona** co minutę ([Cron](#cron--automatyczna-synchronizacja)).
 

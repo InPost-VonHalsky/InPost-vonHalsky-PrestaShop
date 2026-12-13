@@ -5,6 +5,21 @@ All notable changes to the InPost von Halsky module will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-13
+
+### Added
+- PrestaShop 9 support (9.0 – 9.2, tested on 9.2.1 with PHP 8.5). The same package keeps working on PrestaShop 8.x.
+
+### Fixed
+- Admin pages (Status, Background jobs, Offers, Orders, Category and Attribute mapping, bulk listing) failed on PrestaShop 9 with "You cannot use the render method if the Twig Bundle is not available", and CSRF-protected forms could not be validated: Symfony 6 no longer exposes private services through the global container. Controllers now get a dedicated service locator on Symfony 6 (`AbstractInpostAdminController`).
+- Orders grid crashed on PrestaShop 9: `Tools::displayPrice()` was removed there. Order totals are now formatted with the back-office locale.
+- Bulk actions (offer list close / reopen / delete, bulk listing from the product grid, bulk price and attribute edit, combination offers, attribute value mapping) returned "400 Bad Request" on PrestaShop 9 because Symfony 6 rejects array parameters read with `get()`.
+- PHP 8.4 deprecation notices for implicitly nullable parameters in the category mapping service.
+
+### Changed
+- `ps_versions_compliancy` max raised to 9.99.99; the status panel treats PHP 8.1 – 8.5 as tested.
+- Console commands declare their names with `#[AsCommand]` (Symfony 6.1+ deprecates `$defaultName`; the property stays for PrestaShop 8).
+
 ## [1.0.1] - 2026-12-11
 
 ### Changed

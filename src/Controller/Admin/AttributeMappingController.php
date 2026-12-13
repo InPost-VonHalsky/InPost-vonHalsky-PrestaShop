@@ -11,11 +11,11 @@ use Inpost\VonHalsky\Service\Mapping\CategoryMappingService;
 use Inpost\VonHalsky\Service\Mapping\Suggest\AttributeAssistantService;
 use Inpost\VonHalsky\Service\Mapping\Suggest\CategorySuggester;
 use Inpost\VonHalsky\Service\Util\LoggerService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Inpost\VonHalsky\Helper\RequestIds;
 
 /**
  * Attribute Mapping Controller
@@ -29,7 +29,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
  *
  * @package Inpost\VonHalsky\Controller\Admin
  */
-class AttributeMappingController extends FrameworkBundleAdminController
+class AttributeMappingController extends AbstractInpostAdminController
 {
     private AttributeMappingService $mappingService;
     private LoggerService $logger;
@@ -146,7 +146,7 @@ class AttributeMappingController extends FrameworkBundleAdminController
         try {
             $type = (string) $request->request->get('type', '');
             $sourceId = (int) $request->request->get('source_id', 0);
-            $values = $request->request->get('values', []);
+            $values = RequestIds::rawParam($request->request, 'values', []);
 
             $result = $this->sourceMappingService->save(
                 $id,

@@ -19,10 +19,12 @@ use Inpost\VonHalsky\Service\Cron\CronJobConfigurator;
 use Inpost\VonHalsky\Service\Cron\CronManager;
 use Inpost\VonHalsky\Service\Cron\OfferEventSyncJob;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+#[AsCommand(name: 'inpost:offer-events:sync')]
 class SyncOfferEventsCommand extends Command
 {
     protected static $defaultName = 'inpost:offer-events:sync';

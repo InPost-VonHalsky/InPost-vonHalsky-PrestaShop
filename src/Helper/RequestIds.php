@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace Inpost\VonHalsky\Helper;
 
+use Symfony\Component\HttpFoundation\ParameterBag;
+
 final class RequestIds
 {
     /**
@@ -27,5 +29,22 @@ final class RequestIds
             array_map('intval', (array) $ids),
             static fn (int $id): bool => $id > 0
         )));
+    }
+
+    /**
+     * Raw request parameter that may be an array (e.g. offer_ids[]).
+     *
+     * Symfony 6 (PrestaShop 9) throws BadRequestException when InputBag::get()
+     * meets an array, and Symfony 4.4 (PrestaShop 8) has no InputBag::all($key).
+     * Reading from all() works on both.
+     *
+     * @param mixed $default
+     * @return mixed
+     */
+    public static function rawParam(ParameterBag $bag, string $key, $default = null)
+    {
+        $all = $bag->all();
+
+        return array_key_exists($key, $all) ? $all[$key] : $default;
     }
 }

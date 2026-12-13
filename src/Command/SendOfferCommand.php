@@ -18,12 +18,14 @@ namespace Inpost\VonHalsky\Command;
 use Inpost\VonHalsky\Service\Offer\OfferService;
 use Inpost\VonHalsky\Service\Util\LoggerService;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+#[AsCommand(name: 'inpost:offer:send')]
 class SendOfferCommand extends Command
 {
     protected static $defaultName = 'inpost:offer:send';

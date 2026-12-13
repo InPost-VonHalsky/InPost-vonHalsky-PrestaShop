@@ -9,7 +9,7 @@ use Inpost\VonHalsky\Service\Offer\OfferAttachmentException;
 use Inpost\VonHalsky\Service\Offer\OfferAttachmentService;
 use Inpost\VonHalsky\Service\Offer\OfferAttachmentValidator;
 use Inpost\VonHalsky\Service\Util\InpostLoggerService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
+use Inpost\VonHalsky\Controller\Admin\AbstractInpostAdminController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -27,7 +27,7 @@ use Symfony\Component\HttpFoundation\Request;
  * The changing actions check the _csrf token. Every answer carries the fresh
  * list, so the tab simply re-renders.
  */
-class OfferAttachmentController extends FrameworkBundleAdminController
+class OfferAttachmentController extends AbstractInpostAdminController
 {
     private const DOMAIN = 'Modules.Inpostvonhalsky.Admin';
     public const CSRF_ID = 'inpost_offer_attachments';

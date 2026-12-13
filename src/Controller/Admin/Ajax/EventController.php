@@ -7,7 +7,7 @@ namespace Inpost\VonHalsky\Controller\Admin\Ajax;
 use Inpost\VonHalsky\Repository\OfferRepository;
 use Inpost\VonHalsky\Repository\OfferEventRepository;
 use Inpost\VonHalsky\Service\Util\InpostLoggerService;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
+use Inpost\VonHalsky\Controller\Admin\AbstractInpostAdminController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * Handles AJAX requests for offer event listing from InPost API
  */
-class EventController extends FrameworkBundleAdminController
+class EventController extends AbstractInpostAdminController
 {
     private OfferRepository $offerRepository;
     private OfferEventRepository $offerEventRepository;

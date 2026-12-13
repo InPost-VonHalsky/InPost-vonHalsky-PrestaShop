@@ -30,7 +30,6 @@ use Inpost\VonHalsky\Service\Mapping\CategoryMappingService;
 use Inpost\VonHalsky\Service\Mapping\AttributeMappingService;
 use Inpost\VonHalsky\Repository\CategoryMappingRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -52,7 +51,7 @@ use Inpost\VonHalsky\Helper\RequestIds;
  *
  * @package Inpost\VonHalsky\Controller\Admin
  */
-class OfferController extends FrameworkBundleAdminController
+class OfferController extends AbstractInpostAdminController
 {
     /** Rows per page of the offers list */
     private const LIST_PAGE_SIZES = [20, 50, 100];
@@ -841,7 +840,7 @@ class OfferController extends FrameworkBundleAdminController
                 return $this->redirectToList($request);
             }
 
-            $ids = RequestIds::positiveUnique($request->request->get('offer_ids', []));
+            $ids = RequestIds::positiveUnique(RequestIds::rawParam($request->request, 'offer_ids', []));
 
             if (empty($ids)) {
                 $this->addFlash('warning', $this->trans('No offers selected.', 'Modules.Inpostvonhalsky.Admin'));
@@ -917,7 +916,7 @@ class OfferController extends FrameworkBundleAdminController
                 return $this->redirectToList($request);
             }
 
-            $ids = RequestIds::positiveUnique($request->request->get('offer_ids', []));
+            $ids = RequestIds::positiveUnique(RequestIds::rawParam($request->request, 'offer_ids', []));
 
             if (empty($ids)) {
                 $this->addFlash('warning', $this->trans('No offers selected.', 'Modules.Inpostvonhalsky.Admin'));
@@ -967,7 +966,7 @@ class OfferController extends FrameworkBundleAdminController
                 return $this->redirectToList($request);
             }
 
-            $ids = RequestIds::positiveUnique($request->request->get('offer_ids', []));
+            $ids = RequestIds::positiveUnique(RequestIds::rawParam($request->request, 'offer_ids', []));
 
             if (empty($ids)) {
                 $this->addFlash('warning', $this->trans('No offers selected.', 'Modules.Inpostvonhalsky.Admin'));
@@ -1164,7 +1163,7 @@ class OfferController extends FrameworkBundleAdminController
             return $back;
         }
 
-        $combinationIds = RequestIds::positiveUnique($request->request->get('combinations', []));
+        $combinationIds = RequestIds::positiveUnique(RequestIds::rawParam($request->request, 'combinations', []));
         if (empty($combinationIds)) {
             $this->addFlash('warning', $this->trans('No variants selected.', 'Modules.Inpostvonhalsky.Admin'));
             return $back;
@@ -1217,7 +1216,7 @@ class OfferController extends FrameworkBundleAdminController
 
         $sent = 0;
         $failures = [];
-        foreach (RequestIds::positiveUnique($request->request->get('offer_ids', [])) as $offerId) {
+        foreach (RequestIds::positiveUnique(RequestIds::rawParam($request->request, 'offer_ids', [])) as $offerId) {
             $offer = $this->offerRepository->find($offerId);
             // Only drafts of this product that were never sent
             if ($offer === null || (int) $offer->getPrestashopOfferId() !== $productId || $offer->existsOnInpost()) {

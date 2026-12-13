@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace Inpost\VonHalsky\Controller\Admin;
 
 use Inpost\VonHalsky\Service\Util\ShopLog;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Inpost\VonHalsky\Service\Cron\CronManager;
@@ -26,7 +25,7 @@ use Inpost\VonHalsky\Core\Search\Filters\InpostOrdersFilters;
  * Class InpostOrdersController
  * Manages the InPost Orders listing and actions
  */
-class InpostOrdersController extends FrameworkBundleAdminController
+class InpostOrdersController extends AbstractInpostAdminController
 {
     /**
      * Seconds the "Sync orders" button may spend creating orders in one request
